@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dizayn Tizimi & Uslublar Qoʻllanmasi — Hulkaroy</title>
+
+  <!-- Google Fonts: Cormorant Garamond (serif) & Inter (sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stillar -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    /* Faqat styleguide sahifasi uchun maxsus koʻrgazmali qatorlar */
+    .sg-section {
+      padding-block: var(--space-16);
+      border-bottom: 1px solid var(--color-line);
+    }
+    .sg-section:last-of-type {
+      border-bottom: none;
+    }
+    .sg-header {
+      margin-bottom: var(--space-8);
+    }
+    .sg-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--space-4);
+    }
+    .sg-color-card {
+      border: 1px solid var(--color-line);
+    }
+    .sg-color-swatch {
+      height: 90px;
+      width: 100%;
+    }
+    .sg-color-meta {
+      padding: var(--space-3);
+      font-size: var(--fs-label);
+      background-color: var(--color-bg);
+    }
+    .sg-type-row {
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px dashed var(--color-line);
+    }
+    .sg-type-row:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobil Menyu Overlay -->
+  <div class="mobile-menu" aria-label="Mobil Menyu">
+    <div class="mobile-menu-header">
+      <span class="brand-wordmark">Hulkaroy</span>
+      <button class="action-link" data-menu-close aria-label="Yopish">Yopish ✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#yangiliklar" class="mobile-nav-link" data-menu-close>Yangi</a>
+      <a href="#dokon" class="mobile-nav-link" data-menu-close>Doʻkon</a>
+      <a href="#kolleksiyalar" class="mobile-nav-link" data-menu-close>Kolleksiyalar</a>
+      <a href="#haqimizda" class="mobile-nav-link" data-menu-close>Biz haqimizda</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span class="label">Toshkent, Oʻzbekiston</span>
+      <span class="label">Instagram · Telegram</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-wordmark">Hulkaroy</a>
+      
+      <nav class="site-nav">
+        <a href="#yangiliklar" class="nav-item">Yangi</a>
+        <a href="#dokon" class="nav-item">Doʻkon</a>
+        <a href="#kolleksiyalar" class="nav-item">Kolleksiyalar</a>
+        <a href="#haqimizda" class="nav-item">Biz haqimizda</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="action-link" aria-label="Qidiruv">Qidiruv</button>
+        <button class="action-link" aria-label="Savat">Savat (0)</button>
+        <button class="action-link menu-toggle" data-menu-toggle aria-label="Menyu">Menyu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Asosiy Kontent (Styleguide) -->
+  <main style="padding-top: 100px;">
+    
+    <div class="container">
+      <div class="sg-section">
+        <span class="eyebrow">Bosqich 1 Test Sahifasi</span>
+        <h1 class="display-title" style="margin-top: var(--space-4); margin-bottom: var(--space-4);">Dizayn Tizimi</h1>
+        <p>Ushbu sahifa <code>design-context.md</code> dagi barcha tokenlar, shriftlar, ranglar va asosiy komponentlarning bir xilligini tekshirish uchun xizmat qiladi.</p>
+      </div>
+
+      <!-- 1. Shriftlar va Oʻzbek lotin testi -->
+      <section class="sg-section">
+        <div class="sg-header">
+          <span class="eyebrow">01 / Tipografiya & Shrift Sinovi</span>
+          <h2>Oʻzbek lotin belgilari (ʻ va ʼ) testi</h2>
+        </div>
+
+        <div class="sg-type-row">
+          <span class="label">Display Serif (Cormorant Garamond 400)</span>
+          <div class="display-title" style="margin-top: var(--space-2);">
+            Koʻklam Toʻplami — Nafislik va Gʻoya
+          </div>
+        </div>
+
+        <div class="sg-type-row">
+          <span class="label">Heading 1 Serif (Cormorant Garamond)</span>
+          <h1 style="margin-top: var(--space-2);">
+            Oʻzbekiston boʻylab bepul yetkazish
+          </h1>
+        </div>
+
+        <div class="sg-type-row">
+          <span class="label">Heading 2 Serif (Cormorant Garamond)</span>
+          <h2 style="margin-top: var(--space-2);">
+            Maʼlumot va Oʻlchamlar jadvali
+          </h2>
+        </div>
+
+        <div class="sg-type-row">
+          <span class="label">Heading 3 Serif (Cormorant Garamond)</span>
+          <h3 style="margin-top: var(--space-2);">
+            Kuzgi jun palto — Toʻq bordo rangda
+          </h3>
+        </div>
+
+        <div class="sg-type-row">
+          <span class="label">Asosiy matn (Inter 400 - 16px)</span>
+          <p style="margin-top: var(--space-2);">
+            Har bir kiyim modeli ayol qomatining tabiiy goʻzalligini namoyon etish uchun maxsus bichimda yaratilgan. Sokin ranglar, tabiiy matolar va ortiqcha bezaklardan xoli toza chiziqlar.
+          </p>
+        </div>
+
+        <div class="sg-type-row">
+          <span class="label">Yorliqlar va Narx (Inter Uppercase & Tabular)</span>
+          <div style="display: flex; gap: var(--space-6); align-items: baseline; margin-top: var(--space-2);">
+            <span class="label">Yangi toʻplam</span>
+            <span class="label">Oʻlcham: XS, S, M, L</span>
+            <span class="price">429 000 soʻm</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Ranglar palitrasi -->
+      <section class="sg-section">
+        <div class="sg-header">
+          <span class="eyebrow">02 / Rang Tizimi</span>
+          <h2>Iliq va sokin palitra</h2>
+        </div>
+
+        <div class="sg-palette-grid">
+          <div class="sg-color-card">
+            <div class="sg-color-swatch" style="background-color: var(--color-bg); border-bottom: 1px solid var(--color-line);"></div>
+            <div class="sg-color-meta">
+              <strong>--color-bg</strong><br>#FAF8F5 (Asosiy fon)
+            </div>
+          </div>
+
+          <div class="sg-color-card">
+            <div class="sg-color-swatch" style="background-color: var(--color-surface);"></div>
+            <div class="sg-color-meta">
+              <strong>--color-surface</strong><br>#F1ECE4 (Rasm foni)
+            </div>
+          </div>
+
+          <div class="sg-color-card">
+            <div class="sg-color-swatch" style="background-color: var(--color-sand);"></div>
+            <div class="sg-color-meta">
+              <strong>--color-sand</strong><br>#CDBFAE (Urgʻu)
+            </div>
+          </div>
+
+          <div class="sg-color-card">
+            <div class="sg-color-swatch" style="background-color: var(--color-line);"></div>
+            <div class="sg-color-meta">
+              <strong>--color-line</strong><br>#DDD5CA (1px chiziq)
+            </div>
+          </div>
+
+          <div class="sg-color-card">
+            <div class="sg-color-swatch" style="background-color: var(--color-accent);"></div>
+            <div class="sg-color-meta">
+              <strong style="color: var(--color-accent);">--color-accent</strong><br>#4A1D25 (Bordo)
+            </div>
+          </div>
+
+          <div class="sg-color-card">
+            <div class="sg-color-swatch" style="background-color: var(--color-dark);"></div>
+            <div class="sg-color-meta">
+              <strong>--color-dark</strong><br>#1B1714 (Toʻq fon)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Tugmalar va Interaktiv elementlar -->
+      <section class="sg-section">
+        <div class="sg-header">
+          <span class="eyebrow">03 / Harakat va Tugmalar</span>
+          <h2>Tugma va matnli CTA turlari</h2>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center;">
+          <!-- A turi -->
+          <div>
+            <span class="label" style="display: block; margin-bottom: var(--space-3);">Tur A: Matnli CTA (Asosiy)</span>
+            <a href="#katalog" class="cta-link">Toʻplamni koʻrish <span class="arrow">→</span></a>
+          </div>
+
+          <!-- B turi -->
+          <div>
+            <span class="label" style="display: block; margin-bottom: var(--space-3);">Tur B: Toʻldirilgan tugma</span>
+            <button class="btn-primary">Savatga qoʻshish</button>
+          </div>
+
+          <!-- C turi -->
+          <div>
+            <span class="label" style="display: block; margin-bottom: var(--space-3);">Tur C: Ikkilamchi tugma</span>
+            <button class="btn-secondary">Barcha mahsulotlar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Qabul Mezonlari Sinovi (Checklist) -->
+      <section class="sg-section">
+        <div class="sg-header">
+          <span class="eyebrow">04 / Qabul Mezonlari Sinovi</span>
+          <h2>Dizayn Qoidalari & Taqiqlar tekshiruvi</h2>
+        </div>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-3);">
+          <li>✔ <strong>border-radius: 0</strong> — barcha elementlar toʻgʻri burchakli.</li>
+          <li>✔ <strong>box-shadow: none</strong> — soyalar mavjud emas.</li>
+          <li>✔ <strong>Gradient fonlar yoʻq</strong> — faqat sof tabiiy tonlar.</li>
+          <li>✔ <strong>Emoji va ortiqcha ikonkalar yoʻq</strong> — barcha navigatsiya va harakatlar toza matn koʻrinishida.</li>
+          <li>✔ <strong>ʻ va ʼ belgilari</strong> — Cormorant Garamond va Inter shriftlarida uzilishsiz va toʻgʻri aks etmoqda.</li>
+        </ul>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-wordmark" style="color: var(--color-on-dark); display: block; margin-bottom: var(--space-4);">Hulkaroy</span>
+          <p style="color: var(--color-sand); font-size: var(--fs-small);">
+            Sokin hashamat va nafislik uygʻunlashgan ayollar kiyimi toʻplami.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Doʻkon</div>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Yangi kelganlar</a></li>
+            <li><a href="#" class="footer-link">Barcha kiyimlar</a></li>
+            <li><a href="#" class="footer-link">Kolleksiyalar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Maʼlumot</div>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Yetkazish va qaytarish</a></li>
+            <li><a href="#" class="footer-link">Oʻlchamlar jadvali</a></li>
+            <li><a href="#" class="footer-link">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Aloqa</div>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">+998 (90) 123-45-67</a></li>
+            <li><a href="#" class="footer-link">Telegram: @hulkaroy</a></li>
+            <li><a href="#" class="footer-link">Instagram: @hulkaroy.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Imzo detali: gigant wordmark -->
+      <div class="footer-signature">
+        <div class="footer-big-wordmark">Hulkaroy</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hulkaroy. Barcha huquqlar himoyalangan.</span>
+        <span>Sokin hashamat — Toshkent</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Asosiy Skript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

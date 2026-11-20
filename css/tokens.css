@@ -1,0 +1,61 @@
+/**
+ * tokens.css
+ * design-context.md asosidagi yagona dizayn tokenlari
+ */
+
+:root {
+  /* 1. Rang tizimi */
+  --color-bg:        #FAF8F5;  /* Asosiy fon — iliq oq */
+  --color-surface:   #F1ECE4;  /* Mahsulot rasmi foni, ikkinchi darajali yuza */
+  --color-sand:      #CDBFAE;  /* Yumshoq urgʻu, ajratgichlar */
+
+  --color-ink:       #1B1714;  /* Asosiy matn, sarlavhalar */
+  --color-ink-soft:  #6B625A;  /* Ikkinchi darajali matn */
+  --color-line:      #DDD5CA;  /* Ingichka chiziqlar (1px) */
+
+  --color-accent:    #4A1D25;  /* Chuqur bordo (yagona aksent) */
+  --color-on-accent: #FAF8F5;  /* Aksent ustidagi matn */
+
+  --color-dark:      #1B1714;  /* Footer va toʻq boʻlimlar foni */
+  --color-on-dark:   #EDE7DE;  /* Toʻq fon ustidagi matn */
+  --color-line-dark: #332B25;  /* Toʻq fonga mos ingichka chiziq */
+
+  /* 2. Shriftlar */
+  --font-serif: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* 3. Fluid Tipografiya oʻlchamlari */
+  --fs-display: clamp(2.75rem, 1.5rem + 6vw, 6.5rem);   /* Hero sarlavha */
+  --fs-h1:      clamp(2.25rem, 1.4rem + 3.5vw, 4.25rem); /* Katta sarlavhalar */
+  --fs-h2:      clamp(1.75rem, 1.2rem + 2vw, 2.75rem);   /* Boʻlim sarlavhalari */
+  --fs-h3:      clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem); /* Kichik sarlavhalar */
+  --fs-body:    1rem;                                     /* 16px asosiy matn */
+  --fs-small:   0.875rem;                                 /* 14px qoʻshimcha matn */
+  --fs-label:   0.75rem;                                  /* 12px uppercase yorliqlar */
+
+  /* 4. Oraliq shkalasi (8px asosli) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-24: 6rem;    /* 96px */
+  --space-32: 8rem;    /* 128px */
+  --space-40: 10rem;   /* 160px */
+
+  --container: 1440px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  /* 5. Harakat (Motion) tizimi */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 450ms;
+  --dur-slow: 800ms;
+
+  /* 6. Shakl tili qatʼiy qoidalari */
+  --radius-none: 0px;
+}
