@@ -7,7 +7,22 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initMobileMenu();
   initTabs();
+  updateGlobalCartCount();
 });
+
+function updateGlobalCartCount() {
+  let cart = [];
+  try {
+    cart = JSON.parse(localStorage.getItem('hulkaroy_cart')) || [];
+  } catch (e) {
+    cart = [];
+  }
+  const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+  const cartElements = document.querySelectorAll('[aria-label="Savat"], [aria-label="Savatcha"]');
+  cartElements.forEach(el => {
+    el.textContent = `Savat (${totalQty})`;
+  });
+}
 
 function initHeader() {
   const header = document.querySelector('.site-header');

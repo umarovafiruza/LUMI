@@ -1,0 +1,12 @@
+{
+  "name": "kiyim-dokon-hulkaroy",
+  "version": "1.0.0",
+  "description": "Hulkaroy — Ayollar kiyimi doʻkoni (V1)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["fashion", "clothing", "ecommerce"],
+  "author": "",
+  "license": "ISC"
+}

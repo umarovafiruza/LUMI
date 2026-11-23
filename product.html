@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahsulot — Hulkaroy ayollar kiyimi doʻkoni</title>
+  <meta name="description" content="Hulkaroy ayollar kiyimi toʻplami. Tabiiy matolardan tikilgan nafis kiyimlar.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hulkaroy — Sokin hashamat va nafis kiyimlar">
+  <meta property="og:description" content="Ortiqcha bezaklardan xoli, nozik did va oliy toifali tabiiy matolar uygʻunligi.">
+  <meta property="og:type" content="product">
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stillar -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Mobil Menyu Overlay -->
+  <div class="mobile-menu" aria-label="Mobil Menyu">
+    <div class="mobile-menu-header">
+      <span class="brand-wordmark">Hulkaroy</span>
+      <button class="action-link" data-menu-close aria-label="Yopish">Yopish ✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html#yangiliklar" class="mobile-nav-link">Yangi</a>
+      <a href="shop.html" class="mobile-nav-link">Doʻkon</a>
+      <a href="index.html#kolleksiyalar" class="mobile-nav-link">Kolleksiyalar</a>
+      <a href="index.html#manifest" class="mobile-nav-link">Biz haqimizda</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span class="label">Toshkent, Oʻzbekiston</span>
+      <span class="label">Instagram · Telegram</span>
+    </div>
+  </div>
+
+  <!-- Oʻlchamlar jadvali Modali -->
+  <div class="size-modal" id="size-guide-modal" aria-label="Oʻlchamlar jadvali modali">
+    <div class="size-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+        <span class="eyebrow" style="color: var(--color-ink);">Oʻlchamlar jadvali</span>
+        <button type="button" class="action-link" data-close-size-guide aria-label="Yopish">Yopish ✕</button>
+      </div>
+      <p style="font-size: var(--fs-small);">Oʻlchovlar santimetr (sm) da koʻrsatilgan. Qomatingizga eng mos oʻlchamni tanlang:</p>
+      
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Oʻlcham</th>
+            <th>Koʻkrak</th>
+            <th>Bel</th>
+            <th>Boʻksa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>XS</strong> (40–42)</td>
+            <td>80–84</td>
+            <td>60–64</td>
+            <td>88–92</td>
+          </tr>
+          <tr>
+            <td><strong>S</strong> (42–44)</td>
+            <td>84–88</td>
+            <td>64–68</td>
+            <td>92–96</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong> (44–46)</td>
+            <td>88–92</td>
+            <td>68–72</td>
+            <td>96–100</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong> (46–48)</td>
+            <td>92–96</td>
+            <td>72–76</td>
+            <td>100–104</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong> (48–50)</td>
+            <td>96–100</td>
+            <td>76–80</td>
+            <td>104–108</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: var(--space-6); text-align: right;">
+        <button type="button" class="cta-link" data-close-size-guide>Tushunarli <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark" aria-label="Hulkaroy bosh sahifasi">Hulkaroy</a>
+      
+      <nav class="site-nav" aria-label="Asosiy navigatsiya">
+        <a href="index.html#yangiliklar" class="nav-item">Yangi</a>
+        <a href="shop.html" class="nav-item is-active">Doʻkon</a>
+        <a href="index.html#kolleksiyalar" class="nav-item">Kolleksiyalar</a>
+        <a href="index.html#manifest" class="nav-item">Biz haqimizda</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="shop.html" class="action-link" aria-label="Qidiruv">Qidiruv</a>
+        <a href="cart.html" class="action-link" aria-label="Savat">Savat (0)</a>
+        <button class="action-link menu-toggle" data-menu-toggle aria-label="Menyu">Menyu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Mahsulot Asosiy Qismi (Dinamik yuklanadi) -->
+    <div class="container product-page-wrapper" id="product-app">
+      <div style="padding-block: var(--space-24); text-align: center;">
+        <span class="label">Yuklanmoqda...</span>
+      </div>
+    </div>
+
+    <!-- Yana koʻring (Tavsiya etiladigan mahsulotlar) -->
+    <section class="section" style="border-top: 1px solid var(--color-line);">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="eyebrow">Tavsiya etamiz</span>
+            <h2 class="h1" style="margin-top: var(--space-2);">Yana koʻring</h2>
+          </div>
+          <a href="shop.html" class="cta-link" style="margin-top: var(--space-4);">
+            Barcha mahsulotlar <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="products-grid" id="related-products-grid">
+          <!-- 4 ta boshqa mahsulot dinamik chiqadi -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Imzo Wordmark bilan) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-wordmark" style="color: var(--color-on-dark); display: block; margin-bottom: var(--space-4);">Hulkaroy</span>
+          <p style="color: var(--color-sand); font-size: var(--fs-small);">
+            Sokin hashamat va nafislik uygʻunlashgan ayollar kiyimi onlayn doʻkoni.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Doʻkon</div>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=all" class="footer-link">Barcha kiyimlar</a></li>
+            <li><a href="shop.html?category=coats" class="footer-link">Paltolar</a></li>
+            <li><a href="shop.html?category=dresses" class="footer-link">Koʻylaklar</a></li>
+            <li><a href="shop.html?category=knitwear" class="footer-link">Trikotaj</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Maʼlumot</div>
+          <ul class="footer-links">
+            <li><a href="delivery-returns.html" class="footer-link">Yetkazish va qaytarish</a></li>
+            <li><a href="size-guide.html" class="footer-link">Oʻlchamlar jadvali</a></li>
+            <li><a href="index.html#manifest" class="footer-link">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Aloqa</div>
+          <ul class="footer-links">
+            <li><a href="tel:+998901234567" class="footer-link">+998 (90) 123-45-67</a></li>
+            <li><a href="https://t.me/hulkaroy" class="footer-link" target="_blank" rel="noopener">Telegram: @hulkaroy</a></li>
+            <li><a href="https://instagram.com/hulkaroy.uz" class="footer-link" target="_blank" rel="noopener">Instagram: @hulkaroy.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Imzo detali: gigant wordmark -->
+      <div class="footer-signature">
+        <div class="footer-big-wordmark">Hulkaroy</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hulkaroy. Barcha huquqlar himoyalangan.</span>
+        <span>Sokin hashamat — Toshkent</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Skriptlar -->
+  <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>

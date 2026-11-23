@@ -1,6 +1,6 @@
 /**
  * pages.css
- * Bosh sahifa va boshqa sahifalarning maxsus boʻlimlari stillari
+ * Bosh sahifa, Katalog va Mahsulot sahifasi maxsus stillari
  */
 
 /* ==========================================================================
@@ -286,6 +286,12 @@
   height: 12px;
   border: 1px solid var(--color-line);
   display: inline-block;
+  cursor: pointer;
+}
+
+.color-swatch.is-active {
+  outline: 1px solid var(--color-ink);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
@@ -587,4 +593,321 @@
   color: var(--color-ink);
   margin-bottom: var(--space-4);
   display: block;
+}
+
+/* ==========================================================================
+   9. MAHSULOT SAHIFASI (PRODUCT.HTML) STILLARI
+   ========================================================================== */
+.product-page-wrapper {
+  padding-top: calc(72px + var(--space-8));
+  padding-bottom: var(--space-24);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-soft);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-ink);
+}
+
+.breadcrumb-separator {
+  color: var(--color-line);
+}
+
+/* Asosiy 2 ustunli tuzilma */
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .product-detail-layout {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-16);
+  }
+}
+
+/* Rasm galereyasi */
+.product-detail-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Mobilda gorizontal snap scroll */
+@media (max-width: 767px) {
+  .product-detail-gallery {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: var(--space-3);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .product-detail-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-image-box {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+}
+
+.gallery-image-box {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.gallery-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sticky Maʼlumot paneli (Desktop) */
+.product-detail-info {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .product-detail-info {
+    position: sticky;
+    top: calc(72px + var(--space-8));
+    padding-left: var(--space-6);
+  }
+}
+
+.product-detail-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  color: var(--color-ink);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.product-detail-price {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+  margin-bottom: var(--space-8);
+  display: block;
+}
+
+/* Rang tanlovi bloki */
+.detail-option-block {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.detail-option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.detail-color-swatches {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.detail-color-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-line);
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  position: relative;
+}
+
+.detail-color-btn.is-active {
+  outline: 1px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Oʻlcham tanlovi bloki */
+.detail-size-list {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.detail-size-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.detail-size-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background-color: var(--color-ink);
+  transition: width var(--dur-fast) var(--ease-out);
+}
+
+.detail-size-btn:hover,
+.detail-size-btn.is-active {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.detail-size-btn.is-active::after {
+  width: 100%;
+}
+
+.detail-size-btn.is-disabled {
+  text-decoration: line-through;
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Xatolik xabari (oʻlcham tanlanmaganda) */
+.detail-alert {
+  color: var(--color-accent);
+  font-size: var(--fs-small);
+  margin-bottom: var(--space-3);
+  display: none;
+}
+
+.detail-alert.is-visible {
+  display: block;
+}
+
+/* Savatga qoʻshish tugmasi */
+.add-to-cart-btn {
+  width: 100%;
+  margin-bottom: var(--space-8);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+}
+
+/* Accordion bloki */
+.product-accordions {
+  border-top: 1px solid var(--color-line);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--space-4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.accordion-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-ink);
+}
+
+.accordion-icon {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--color-ink);
+  user-select: none;
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-base) var(--ease-out);
+  color: var(--color-ink-soft);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.accordion-item.is-open .accordion-body {
+  max-height: 300px;
+  padding-bottom: var(--space-6);
+}
+
+/* Modal: Oʻlchamlar jadvali */
+.size-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(27, 23, 20, 0.5);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out), visibility var(--dur-base);
+}
+
+.size-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.size-modal-card {
+  background-color: var(--color-bg);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-8);
+  border: 1px solid var(--color-line);
+  position: relative;
+}
+
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-6);
+  font-size: var(--fs-small);
+}
+
+.size-table th, .size-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+}
+
+.size-table th {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-soft);
 }
