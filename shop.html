@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog — Hulkaroy ayollar kiyimi doʻkoni</title>
+  <meta name="description" content="Hulkaroy ayollar kiyimi toʻplami. Tabiiy matolardan tikilgan nafis paltolar, ipak koʻylaklar, kashmir sviterlar va shimlar.">
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stillar -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Mobil Menyu Overlay -->
+  <div class="mobile-menu" aria-label="Mobil Menyu">
+    <div class="mobile-menu-header">
+      <span class="brand-wordmark">Hulkaroy</span>
+      <button class="action-link" data-menu-close aria-label="Yopish">Yopish ✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html#yangiliklar" class="mobile-nav-link">Yangi</a>
+      <a href="shop.html" class="mobile-nav-link is-active">Doʻkon</a>
+      <a href="index.html#kolleksiyalar" class="mobile-nav-link">Kolleksiyalar</a>
+      <a href="index.html#manifest" class="mobile-nav-link">Biz haqimizda</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span class="label">Toshkent, Oʻzbekiston</span>
+      <span class="label">Instagram · Telegram</span>
+    </div>
+  </div>
+
+  <!-- Mobil Filtr Paneli (Drawer) -->
+  <div class="filter-drawer" id="filter-drawer" aria-label="Filtr paneli">
+    <div class="filter-drawer-content">
+      <div>
+        <div class="filter-drawer-header">
+          <span class="eyebrow" style="color: var(--color-ink);">Filtrlar</span>
+          <button class="action-link" data-filter-close aria-label="Filtrni yopish">Yopish ✕</button>
+        </div>
+
+        <!-- Kategoriya bloki -->
+        <div class="filter-block">
+          <span class="filter-block-title">Kategoriya</span>
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <button class="tab-btn" data-catalog-category="all" style="text-align: left;" data-filter-close>Barcha mahsulotlar</button>
+            <button class="tab-btn" data-catalog-category="coats" style="text-align: left;" data-filter-close>Paltolar</button>
+            <button class="tab-btn" data-catalog-category="dresses" style="text-align: left;" data-filter-close>Koʻylaklar</button>
+            <button class="tab-btn" data-catalog-category="knitwear" style="text-align: left;" data-filter-close>Trikotaj</button>
+            <button class="tab-btn" data-catalog-category="pants" style="text-align: left;" data-filter-close>Shimlar</button>
+          </div>
+        </div>
+
+        <!-- Oʻlcham bloki -->
+        <div class="filter-block">
+          <span class="filter-block-title">Oʻlcham</span>
+          <div class="size-filter-group">
+            <button class="size-btn" data-filter-size="XS">XS</button>
+            <button class="size-btn" data-filter-size="S">S</button>
+            <button class="size-btn" data-filter-size="M">M</button>
+            <button class="size-btn" data-filter-size="L">L</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button class="cta-link" id="reset-filters-btn" style="width: 100%; justify-content: center; margin-bottom: var(--space-4);">
+          Filtrlarni tozalash
+        </button>
+        <button class="btn-primary" style="width: 100%;" data-filter-close>
+          Natijalarni koʻrish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header (Katalogda oq fonli) -->
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark" aria-label="Hulkaroy bosh sahifasi">Hulkaroy</a>
+      
+      <nav class="site-nav" aria-label="Asosiy navigatsiya">
+        <a href="index.html#yangiliklar" class="nav-item">Yangi</a>
+        <a href="shop.html" class="nav-item is-active">Doʻkon</a>
+        <a href="index.html#kolleksiyalar" class="nav-item">Kolleksiyalar</a>
+        <a href="index.html#manifest" class="nav-item">Biz haqimizda</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="shop.html" class="action-link" aria-label="Qidiruv">Qidiruv</a>
+        <a href="cart.html" class="action-link" aria-label="Savat">Savat (0)</a>
+        <button class="action-link menu-toggle" data-menu-toggle aria-label="Menyu">Menyu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Katalog Sahifasi Sarlavhasi -->
+    <section class="catalog-page-header">
+      <div class="container">
+        <span class="eyebrow">Toʻplam '26</span>
+        <h1 class="display-title" style="margin-top: var(--space-2); margin-bottom: var(--space-6);">Doʻkon</h1>
+        
+        <!-- Matnli Tablar (Kategoriyalar) -->
+        <div class="tab-list" role="tablist" aria-label="Kategoriyalar">
+          <button class="tab-btn is-active" data-catalog-category="all" role="tab">Barchasi</button>
+          <button class="tab-btn" data-catalog-category="coats" role="tab">Paltolar</button>
+          <button class="tab-btn" data-catalog-category="dresses" role="tab">Koʻylaklar</button>
+          <button class="tab-btn" data-catalog-category="knitwear" role="tab">Trikotaj</button>
+          <button class="tab-btn" data-catalog-category="pants" role="tab">Shimlar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asosiy Katalog Tarkibi -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        
+        <!-- Toolbar: Mahsulotlar soni, Oʻlchamlar, Saralash va Mobil Filtr tugmasi -->
+        <div class="catalog-toolbar">
+          <div class="catalog-meta-info">
+            <span class="label" id="catalog-count">8 ta mahsulot</span>
+          </div>
+
+          <!-- Desktop Oʻlcham filtri -->
+          <div class="size-filter-group catalog-desktop-sizes">
+            <span class="label" style="margin-right: var(--space-2);">Oʻlcham:</span>
+            <button class="size-btn" data-filter-size="XS">XS</button>
+            <button class="size-btn" data-filter-size="S">S</button>
+            <button class="size-btn" data-filter-size="M">M</button>
+            <button class="size-btn" data-filter-size="L">L</button>
+          </div>
+
+          <div class="catalog-actions-bar">
+            <!-- Saralash -->
+            <div class="catalog-sort-wrapper">
+              <label for="catalog-sort" class="label">Saralash:</label>
+              <select id="catalog-sort" class="catalog-sort-select" aria-label="Mahsulotlarni saralash">
+                <option value="newest">Yangilari</option>
+                <option value="price-asc">Narx: arzondan qimmatga</option>
+                <option value="price-desc">Narx: qimmatdan arzonga</option>
+              </select>
+            </div>
+
+            <!-- Mobil Filtr Tugmasi -->
+            <button class="cta-link catalog-filter-toggle" data-filter-open aria-label="Filtrlar oynasini ochish">
+              Filtrlar <span class="arrow">↓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mahsulotlar Setkasi (JSON orqali toʻldiriladi) -->
+        <div class="products-grid" id="catalog-grid" aria-live="polite">
+          <!-- Dinamik yuklanadi -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Imzo Wordmark bilan) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-wordmark" style="color: var(--color-on-dark); display: block; margin-bottom: var(--space-4);">Hulkaroy</span>
+          <p style="color: var(--color-sand); font-size: var(--fs-small);">
+            Sokin hashamat va nafislik uygʻunlashgan ayollar kiyimi onlayn doʻkoni.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Doʻkon</div>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=all" class="footer-link">Barcha kiyimlar</a></li>
+            <li><a href="shop.html?category=coats" class="footer-link">Paltolar</a></li>
+            <li><a href="shop.html?category=dresses" class="footer-link">Koʻylaklar</a></li>
+            <li><a href="shop.html?category=knitwear" class="footer-link">Trikotaj</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Maʼlumot</div>
+          <ul class="footer-links">
+            <li><a href="delivery-returns.html" class="footer-link">Yetkazish va qaytarish</a></li>
+            <li><a href="size-guide.html" class="footer-link">Oʻlchamlar jadvali</a></li>
+            <li><a href="index.html#manifest" class="footer-link">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Aloqa</div>
+          <ul class="footer-links">
+            <li><a href="tel:+998901234567" class="footer-link">+998 (90) 123-45-67</a></li>
+            <li><a href="https://t.me/hulkaroy" class="footer-link" target="_blank" rel="noopener">Telegram: @hulkaroy</a></li>
+            <li><a href="https://instagram.com/hulkaroy.uz" class="footer-link" target="_blank" rel="noopener">Instagram: @hulkaroy.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Imzo detali: gigant wordmark -->
+      <div class="footer-signature">
+        <div class="footer-big-wordmark">Hulkaroy</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hulkaroy. Barcha huquqlar himoyalangan.</span>
+        <span>Sokin hashamat — Toshkent</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Skriptlar -->
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

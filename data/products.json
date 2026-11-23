@@ -13,8 +13,8 @@
     "sizes": ["XS", "S", "M", "L"],
     "stock": { "XS": 2, "S": 4, "M": 5, "L": 3 },
     "images": [
-      "img/products/palto-1.webp",
-      "img/products/palto-2.webp"
+      "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&h=1067&q=80",
+      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
     "description": "Tabiiy jundan tikilgan klassik bichimdagi nafis ayollar paltosi. Sovuq kunlarda iliqlik va yuksak did bagʻishlaydi.",
     "details": {
@@ -38,8 +38,8 @@
     "sizes": ["S", "M", "L"],
     "stock": { "S": 3, "M": 4, "L": 2 },
     "images": [
-      "img/products/koylak-1.webp",
-      "img/products/koylak-2.webp"
+      "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&h=1067&q=80",
+      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
     "description": "Har qanday marosim va sokin oqshomlar uchun mos keluvchi, qomatga mayin tushadigan tabiiy ipak koʻylak.",
     "details": {
@@ -63,8 +63,7 @@
     "sizes": ["XS", "S", "M"],
     "stock": { "XS": 3, "S": 5, "M": 3 },
     "images": [
-      "img/products/sviter-1.webp",
-      "img/products/sviter-2.webp"
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
     "description": "Eng yuqori sifatli tolalardan toʻqilgan yumshoq kashmir sviter. Keng bichim va bejirim yoqa.",
     "details": {
@@ -87,13 +86,106 @@
     "sizes": ["XS", "S", "M", "L"],
     "stock": { "XS": 2, "S": 6, "M": 4, "L": 2 },
     "images": [
-      "img/products/shim-1.webp",
-      "img/products/shim-2.webp"
+      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
     "description": "Baland bel va erkin tushuvchi bichimdagi elegant shim. Kundalik va ofis uslubi uchun qulay.",
     "details": {
       "material": "65% jun, 35% viskoza",
       "care": "Dazmollash past haroratda, bugʻ yordamida"
+    },
+    "isNew": false,
+    "isFeatured": false
+  },
+  {
+    "id": "maksi-plash-bej",
+    "name": "Kamarli klassik plash",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 780000,
+    "currency": "UZS",
+    "colors": [
+      { "name": "Bej", "hex": "#CDBFAE" },
+      { "name": "Qora", "hex": "#1B1714" }
+    ],
+    "sizes": ["S", "M", "L"],
+    "stock": { "S": 2, "M": 3, "L": 2 },
+    "images": [
+      "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Yomgʻir va shamoldan himoyalovchi suv oʻtkazmas matodan tikilgan, qomatni chiroyli koʻrsatuvchi kamarli trench-plash.",
+    "details": {
+      "material": "100% paxta va himoya qoplamasi",
+      "care": "Quruq tozalash yoki ehtiyotkorona yuvish"
+    },
+    "isNew": true,
+    "isFeatured": false
+  },
+  {
+    "id": "minimal-koylak-qora",
+    "name": "Qora kechki libos",
+    "category": "dresses",
+    "collection": "kuz-26",
+    "price": 690000,
+    "currency": "UZS",
+    "colors": [
+      { "name": "Qora", "hex": "#1B1714" }
+    ],
+    "sizes": ["XS", "S", "M"],
+    "stock": { "XS": 1, "S": 3, "M": 2 },
+    "images": [
+      "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Toza siluet va chuqur qora rang. Nozik bichim va orqa tomondagi yashirin qulfli elegant koʻylak.",
+    "details": {
+      "material": "95% krepdishin, 5% elastan",
+      "care": "Quruq tozalash tavsiya etiladi"
+    },
+    "isNew": false,
+    "isFeatured": true
+  },
+  {
+    "id": "kardigan-sutrang",
+    "name": "Kashmir uzun kardigan",
+    "category": "knitwear",
+    "collection": "kuz-26",
+    "price": 580000,
+    "currency": "UZS",
+    "colors": [
+      { "name": "Sutrang", "hex": "#F1ECE4" }
+    ],
+    "sizes": ["S", "M", "L"],
+    "stock": { "S": 3, "M": 5, "L": 2 },
+    "images": [
+      "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Tugmasiz erkin tushuvchi, belbogʻli issiq va yumshoq kardigan. Kundalik kiyimlar ustidan kiyish uchun ayni muddao.",
+    "details": {
+      "material": "80% jun, 20% kashmir",
+      "care": "Qoʻlda yuvish"
+    },
+    "isNew": true,
+    "isFeatured": false
+  },
+  {
+    "id": "palazzo-shim-qum",
+    "name": "Palazzo uslubidagi ipak shim",
+    "category": "pants",
+    "collection": "kuz-26",
+    "price": 460000,
+    "currency": "UZS",
+    "colors": [
+      { "name": "Qum", "hex": "#A9825A" },
+      { "name": "Sutrang", "hex": "#F1ECE4" }
+    ],
+    "sizes": ["XS", "S", "M", "L"],
+    "stock": { "XS": 3, "S": 4, "M": 3, "L": 1 },
+    "images": [
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Erkin va yengil tushuvchi keng palazzo shim. Harakatlanish uchun yuksak qulaylik beradi.",
+    "details": {
+      "material": "60% ipak, 40% viskoza",
+      "care": "Qoʻlda 30°C da yuvish"
     },
     "isNew": false,
     "isFeatured": false
