@@ -1,6 +1,6 @@
 /**
  * pages.css
- * Bosh sahifa, Katalog va Mahsulot sahifasi maxsus stillari
+ * Bosh sahifa, Katalog, Mahsulot va Savat sahifalari maxsus stillari
  */
 
 /* ==========================================================================
@@ -910,4 +910,217 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--color-ink-soft);
+}
+
+/* ==========================================================================
+   10. SAVAT SAHIFASI (CART.HTML) STILLARI
+   ========================================================================== */
+.cart-page-header {
+  padding-top: calc(72px + var(--space-12));
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: start;
+  padding-block: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .cart-layout {
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: var(--space-16);
+  }
+}
+
+.cart-items-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Savat qatori */
+.cart-item-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-line);
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .cart-item-row {
+    grid-template-columns: 100px 1fr auto auto;
+    align-items: center;
+    gap: var(--space-6);
+  }
+}
+
+.cart-item-thumb {
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  width: 100%;
+}
+
+.cart-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.cart-item-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.cart-item-title:hover {
+  color: var(--color-accent);
+}
+
+.cart-item-variants {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+/* Miqdor hisoblagichi (− 1 +) */
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  height: 36px;
+  width: fit-content;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  width: 32px;
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-fast);
+}
+
+.qty-btn:hover {
+  background-color: var(--color-surface);
+}
+
+.qty-value {
+  width: 32px;
+  text-align: center;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.cart-item-price {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .cart-item-actions {
+    margin-top: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+}
+
+.cart-remove-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast);
+}
+
+.cart-remove-btn:hover {
+  color: var(--color-accent);
+}
+
+/* Savat Xulosasi (Summary) */
+.cart-summary-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  padding: var(--space-8);
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .cart-summary-box {
+    position: sticky;
+    top: calc(72px + var(--space-8));
+  }
+}
+
+.summary-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.summary-row.is-total {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--color-ink);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.summary-row.is-total .price-total {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: var(--space-8);
 }
