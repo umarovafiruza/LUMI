@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyurtma berish — Hulkaroy ayollar kiyimi doʻkoni</title>
+  <meta name="description" content="Hulkaroy kiyimlarini xarid qilish. Yetkazib berish maʼlumotlarini toʻldiring.">
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stillar -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Mobil Menyu Overlay -->
+  <div class="mobile-menu" aria-label="Mobil Menyu">
+    <div class="mobile-menu-header">
+      <span class="brand-wordmark">Hulkaroy</span>
+      <button class="action-link" data-menu-close aria-label="Yopish">Yopish ✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html#yangiliklar" class="mobile-nav-link">Yangi</a>
+      <a href="shop.html" class="mobile-nav-link">Doʻkon</a>
+      <a href="index.html#kolleksiyalar" class="mobile-nav-link">Kolleksiyalar</a>
+      <a href="index.html#manifest" class="mobile-nav-link">Biz haqimizda</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span class="label">Toshkent, Oʻzbekiston</span>
+      <span class="label">Instagram · Telegram</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark" aria-label="Hulkaroy bosh sahifasi">Hulkaroy</a>
+      
+      <nav class="site-nav" aria-label="Asosiy navigatsiya">
+        <a href="index.html#yangiliklar" class="nav-item">Yangi</a>
+        <a href="shop.html" class="nav-item">Doʻkon</a>
+        <a href="index.html#kolleksiyalar" class="nav-item">Kolleksiyalar</a>
+        <a href="index.html#manifest" class="nav-item">Biz haqimizda</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="shop.html" class="action-link" aria-label="Qidiruv">Qidiruv</a>
+        <a href="cart.html" class="action-link" aria-label="Savat">Savat (0)</a>
+        <button class="action-link menu-toggle" data-menu-toggle aria-label="Menyu">Menyu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sarlavha -->
+    <section class="cart-page-header">
+      <div class="container">
+        <span class="eyebrow">Xaridni yakunlash</span>
+        <h1 class="display-title" style="margin-top: var(--space-2);">Buyurtma berish</h1>
+      </div>
+    </section>
+
+    <!-- Asosiy Checkout Qismi -->
+    <div class="container">
+      <div class="checkout-layout">
+        
+        <!-- Chap tomonda: Forma -->
+        <div class="checkout-form-column">
+          <form id="checkout-form" novalidate>
+            
+            <!-- Honeypot (Spamdan himoya) -->
+            <input type="text" name="company" style="display:none;" tabindex="-1" autocomplete="off">
+
+            <div class="form-group">
+              <label for="customer-name" class="form-label">Ism va familiyangiz *</label>
+              <input 
+                type="text" 
+                id="customer-name" 
+                class="form-input" 
+                placeholder="Masalan: Dilnoza Karimova"
+                required
+                autocomplete="name"
+              >
+              <span class="form-error" id="name-error">Iltimos, ismingizni kiriting.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-phone" class="form-label">Telefon raqamingiz *</label>
+              <input 
+                type="tel" 
+                id="customer-phone" 
+                class="form-input" 
+                placeholder="+998 90 123 45 67"
+                required
+                autocomplete="tel"
+              >
+              <span class="form-error" id="phone-error">Iltimos, telefon raqamingizni toʻliq kiriting (+998 ...).</span>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-address" class="form-label">Yetkazib berish manzili *</label>
+              <input 
+                type="text" 
+                id="customer-address" 
+                class="form-input" 
+                placeholder="Shahar, tuman, koʻcha, uy va xonadon raqami"
+                required
+                autocomplete="street-address"
+              >
+              <span class="form-error" id="address-error">Iltimos, aniq yetkazish manzilini kiriting.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="customer-note" class="form-label">Izoh (ixtiyoriy)</label>
+              <input 
+                type="text" 
+                id="customer-note" 
+                class="form-input" 
+                placeholder="Kuryer uchun qoʻshimcha eslatma..."
+              >
+            </div>
+
+            <!-- Toʻlov usuli haqida maʼlumot -->
+            <div style="margin-block: var(--space-8); padding: var(--space-4); border: 1px solid var(--color-line); background-color: var(--color-surface);">
+              <span class="label" style="display: block; margin-bottom: var(--space-1);">Toʻlov usuli</span>
+              <p style="font-size: var(--fs-small);">
+                Buyurtmani qabul qilib olganingizdan soʻng, naqd pulda yoki Payme / Click orqali toʻlashingiz mumkin.
+              </p>
+            </div>
+
+            <button type="submit" class="btn-primary checkout-btn" style="width: 100%;">
+              Telegram orqali yuborish
+            </button>
+            
+            <p style="font-size: var(--fs-label); color: var(--color-ink-soft); margin-top: var(--space-4); text-align: center; line-height: 1.5;">
+              Tugmani bosganingizda buyurtma xabari Telegram orqali doʻkon menejeriga yoʻnaltiriladi.
+            </p>
+          </form>
+        </div>
+
+        <!-- Oʻng tomonda: Xulosa qutisi -->
+        <div class="checkout-summary-column">
+          <div class="cart-summary-box">
+            <h2 class="summary-title">Buyurtma tarkibi</h2>
+            
+            <div class="checkout-items-preview" id="checkout-items-preview">
+              <!-- Dinamik yuklanadi -->
+            </div>
+
+            <div class="summary-row">
+              <span>Oraliq summa</span>
+              <span class="price" id="checkout-subtotal">0 soʻm</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Yetkazib berish</span>
+              <span style="color: var(--color-ink);">Bepul</span>
+            </div>
+
+            <div class="summary-row is-total">
+              <span>Jami toʻlov</span>
+              <span class="price-total" id="checkout-total">0 soʻm</span>
+            </div>
+
+            <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-line);">
+              <p style="font-size: var(--fs-label); color: var(--color-ink-soft); line-height: 1.6;">
+                ✓ 14 kun ichida bepul almashtirish kafolati.<br>
+                ✓ Barcha tovarlar sifat nazoratidan oʻtkazilgan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (Imzo Wordmark bilan) -->
+  <footer class="site-footer" style="margin-top: var(--space-24);">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-wordmark" style="color: var(--color-on-dark); display: block; margin-bottom: var(--space-4);">Hulkaroy</span>
+          <p style="color: var(--color-sand); font-size: var(--fs-small);">
+            Sokin hashamat va nafislik uygʻunlashgan ayollar kiyimi onlayn doʻkoni.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Doʻkon</div>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=all" class="footer-link">Barcha kiyimlar</a></li>
+            <li><a href="shop.html?category=coats" class="footer-link">Paltolar</a></li>
+            <li><a href="shop.html?category=dresses" class="footer-link">Koʻylaklar</a></li>
+            <li><a href="shop.html?category=knitwear" class="footer-link">Trikotaj</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Maʼlumot</div>
+          <ul class="footer-links">
+            <li><a href="delivery-returns.html" class="footer-link">Yetkazish va qaytarish</a></li>
+            <li><a href="size-guide.html" class="footer-link">Oʻlchamlar jadvali</a></li>
+            <li><a href="index.html#manifest" class="footer-link">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Aloqa</div>
+          <ul class="footer-links">
+            <li><a href="tel:+998901234567" class="footer-link">+998 (90) 123-45-67</a></li>
+            <li><a href="https://t.me/hulkaroy" class="footer-link" target="_blank" rel="noopener">Telegram: @hulkaroy</a></li>
+            <li><a href="https://instagram.com/hulkaroy.uz" class="footer-link" target="_blank" rel="noopener">Instagram: @hulkaroy.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Imzo detali: gigant wordmark -->
+      <div class="footer-signature">
+        <div class="footer-big-wordmark">Hulkaroy</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hulkaroy. Barcha huquqlar himoyalangan.</span>
+        <span>Sokin hashamat — Toshkent</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Skriptlar -->
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
