@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hulkaroy — Sokin hashamat va nafis ayollar kiyimi</title>
+  <meta name="description" content="Minimal tuzilma va yuqori sifatli tabiiy matolar. Hulkaroy — nafislik va sokin hashamat uygʻunlashgan ayollar kiyimi doʻkoni.">
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stillar -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Mobil Menyu Overlay -->
+  <div class="mobile-menu" aria-label="Mobil Menyu">
+    <div class="mobile-menu-header">
+      <span class="brand-wordmark">Hulkaroy</span>
+      <button class="action-link" data-menu-close aria-label="Yopish">Yopish ✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#yangiliklar" class="mobile-nav-link">Yangi</a>
+      <a href="shop.html" class="mobile-nav-link">Doʻkon</a>
+      <a href="#kolleksiyalar" class="mobile-nav-link">Kolleksiyalar</a>
+      <a href="#manifest" class="mobile-nav-link">Biz haqimizda</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span class="label">Toshkent, Oʻzbekiston</span>
+      <span class="label">Instagram · Telegram</span>
+    </div>
+  </div>
+
+  <!-- 1. Header (Hero ustida shaffof, skrolda iliq fon) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark" aria-label="Hulkaroy bosh sahifasi">Hulkaroy</a>
+      
+      <nav class="site-nav" aria-label="Asosiy navigatsiya">
+        <a href="#yangiliklar" class="nav-item">Yangi</a>
+        <a href="shop.html" class="nav-item">Doʻkon</a>
+        <a href="#kolleksiyalar" class="nav-item">Kolleksiyalar</a>
+        <a href="#manifest" class="nav-item">Biz haqimizda</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="shop.html" class="action-link" aria-label="Katalogdan qidirish">Qidiruv</a>
+        <a href="cart.html" class="action-link" aria-label="Savatcha">Savat (0)</a>
+        <button class="action-link menu-toggle" data-menu-toggle aria-label="Menyuni ochish">Menyu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Boʻlimi -->
+    <section class="hero" aria-label="Hero taqdimot">
+      <div class="hero-bg-wrapper">
+        <img 
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80" 
+          alt="Hulkaroy kuzgi-qishki kiyimlar toʻplami" 
+          class="hero-bg-img"
+          width="1600"
+          height="900"
+        >
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-inner">
+          <span class="eyebrow hero-eyebrow">Kuz-Qish '26 Toʻplami</span>
+          <h1 class="display-title hero-title">Sokin hashamat va tabiiy goʻzallik</h1>
+          <p class="hero-desc">
+            Ortiqcha bezaklardan xoli, nozik did va oliy toifali tabiiy matolar uygʻunligi.
+          </p>
+          <a href="#yangiliklar" class="cta-link hero-cta">
+            Toʻplamni koʻrish <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Yangi Kelganlar (4 ta mahsulot + matnli tablar) -->
+    <section class="section" id="yangiliklar" aria-label="Yangi kelgan mahsulotlar">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="eyebrow">01 / Dastlabki Taqdimot</span>
+            <h2 class="h1" style="margin-top: var(--space-2);">Yangi kelganlar</h2>
+          </div>
+          <a href="shop.html" class="cta-link" style="margin-top: var(--space-4);">
+            Barchasini koʻrish <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Matnli Tablar -->
+        <div class="tab-list" role="tablist" aria-label="Kategoriyalar boʻyicha saralash">
+          <button class="tab-btn is-active" data-tab-category="all" role="tab">Barchasi</button>
+          <button class="tab-btn" data-tab-category="coats" role="tab">Paltolar</button>
+          <button class="tab-btn" data-tab-category="dresses" role="tab">Koʻylaklar</button>
+          <button class="tab-btn" data-tab-category="knitwear" role="tab">Trikotaj</button>
+          <button class="tab-btn" data-tab-category="pants" role="tab">Shimlar</button>
+        </div>
+
+        <!-- Mahsulotlar Roʻyxati (Kartochkasiz, toza 3:4 rasm) -->
+        <div class="products-grid">
+          
+          <!-- 1. Palto -->
+          <article class="product-item" data-category="coats">
+            <a href="product.html?id=jun-palto-bordo" class="product-media" aria-label="Kuzgi jun palto">
+              <img 
+                src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&h=1067&q=80" 
+                alt="Kuzgi jun palto" 
+                class="product-img"
+                loading="lazy"
+                width="800"
+                height="1067"
+              >
+              <span class="product-tag">Yangi</span>
+            </a>
+            <div class="product-info">
+              <a href="product.html?id=jun-palto-bordo" class="product-title">Kuzgi jun palto</a>
+              <span class="product-price">890 000 soʻm</span>
+              <div class="product-colors" aria-label="Mavjud ranglar">
+                <span class="color-swatch" style="background-color: #4A1D25;" title="Bordo"></span>
+                <span class="color-swatch" style="background-color: #A9825A;" title="Qum"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Koʻylak -->
+          <article class="product-item" data-category="dresses">
+            <a href="product.html?id=ipak-ko-ylak-bej" class="product-media" aria-label="Nafis ipak koʻylak">
+              <img 
+                src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&h=1067&q=80" 
+                alt="Nafis ipak koʻylak" 
+                class="product-img"
+                loading="lazy"
+                width="800"
+                height="1067"
+              >
+              <span class="product-tag">Yangi</span>
+            </a>
+            <div class="product-info">
+              <a href="product.html?id=ipak-ko-ylak-bej" class="product-title">Nafis ipak koʻylak</a>
+              <span class="product-price">640 000 soʻm</span>
+              <div class="product-colors" aria-label="Mavjud ranglar">
+                <span class="color-swatch" style="background-color: #CDBFAE;" title="Bej"></span>
+                <span class="color-swatch" style="background-color: #1B1714;" title="Qora"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Sviter -->
+          <article class="product-item" data-category="knitwear">
+            <a href="product.html?id=kashmir-sviter-qum" class="product-media" aria-label="Kashmir sviter">
+              <img 
+                src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&h=1067&q=80" 
+                alt="Kashmir sviter" 
+                class="product-img"
+                loading="lazy"
+                width="800"
+                height="1067"
+              >
+            </a>
+            <div class="product-info">
+              <a href="product.html?id=kashmir-sviter-qum" class="product-title">Kashmir sviter</a>
+              <span class="product-price">520 000 soʻm</span>
+              <div class="product-colors" aria-label="Mavjud ranglar">
+                <span class="color-swatch" style="background-color: #F1ECE4;" title="Sutrang"></span>
+                <span class="color-swatch" style="background-color: #A9825A;" title="Qum"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Shim -->
+          <article class="product-item" data-category="pants">
+            <a href="product.html?id=klassik-shim-qora" class="product-media" aria-label="Keng bichimli jun shim">
+              <img 
+                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&h=1067&q=80" 
+                alt="Keng bichimli jun shim" 
+                class="product-img"
+                loading="lazy"
+                width="800"
+                height="1067"
+              >
+            </a>
+            <div class="product-info">
+              <a href="product.html?id=klassik-shim-qora" class="product-title">Keng bichimli jun shim</a>
+              <span class="product-price">430 000 soʻm</span>
+              <div class="product-colors" aria-label="Mavjud ranglar">
+                <span class="color-swatch" style="background-color: #1B1714;" title="Grafit"></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Manifest (Brend Ruhi) -->
+    <section class="manifest-section" id="manifest" aria-label="Brend manifesti">
+      <div class="container manifest-inner">
+        <span class="eyebrow">Manifest</span>
+        <blockquote class="manifest-quote">
+          “Haqiqiy hashamat — baland ovozda gapirmaydi. Biz ayollarga sokin ishonch, tabiiy qulaylik va vaqt sinovidan oʻtuvchi nafislikni taqdim etamiz.”
+        </blockquote>
+        <span class="label">— Hulkaroy falsafasi</span>
+      </div>
+    </section>
+
+    <!-- 5. Kolleksiyalar (Editorial Setka) -->
+    <section class="section" id="kolleksiyalar" aria-label="Kolleksiyalar">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">02 / Asosiy Yoʻnalishlar</span>
+          <h2 class="h1">Kolleksiyalar</h2>
+        </div>
+
+        <div class="collections-grid">
+          
+          <!-- 1-kolleksiya -->
+          <article class="collection-card">
+            <a href="shop.html?category=coats" class="collection-media" aria-label="Kuzgi palto va plashlar kolleksiyasi">
+              <img 
+                src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1000&h=1250&q=80" 
+                alt="Kuzgi palto va plashlar" 
+                class="collection-img"
+                loading="lazy"
+                width="1000"
+                height="1250"
+              >
+            </a>
+            <div class="collection-meta">
+              <span class="eyebrow">Kuz-Qish '26</span>
+              <h3 class="collection-title">Kuzgi palto va kashmir toʻplami</h3>
+              <a href="shop.html?category=coats" class="cta-link" style="margin-top: var(--space-2);">
+                Toʻplamni oʻrganish <span class="arrow">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2-kolleksiya -->
+          <article class="collection-card">
+            <a href="shop.html?category=dresses" class="collection-media" aria-label="Nafis ipak va oqshom liboslari">
+              <img 
+                src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1000&h=1250&q=80" 
+                alt="Nafis ipak va oqshom liboslari" 
+                class="collection-img"
+                loading="lazy"
+                width="1000"
+                height="1250"
+              >
+            </a>
+            <div class="collection-meta">
+              <span class="eyebrow">Kapsula Toʻplam</span>
+              <h3 class="collection-title">Nafis ipak va oqshom liboslari</h3>
+              <a href="shop.html?category=dresses" class="cta-link" style="margin-top: var(--space-2);">
+                Toʻplamni oʻrganish <span class="arrow">→</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Xizmatlar (Faqat matn, 1 qatorda, ikonkasiz) -->
+    <section class="services-section" aria-label="Xarid shartlari va xizmatlar">
+      <div class="container">
+        <div class="services-grid">
+          
+          <div class="service-item">
+            <span class="service-title">Yetkazib berish</span>
+            <p class="service-desc">
+              Oʻzbekiston boʻylab 300 000 soʻmdan yuqori barcha buyurtmalar uchun bepul yetkaziladi.
+            </p>
+          </div>
+
+          <div class="service-item">
+            <span class="service-title">Kiyib koʻrish va almashtirish</span>
+            <p class="service-desc">
+              14 kun ichida oʻlcham yoki model mos kelmasa, qulay va tezkor almashtirish kafolati.
+            </p>
+          </div>
+
+          <div class="service-item">
+            <span class="service-title">Nafis sovgʻabop qadoq</span>
+            <p class="service-desc">
+              Har bir buyurtma ipak qogʻoz va brendning premium qutisida ehtiyotkorlik bilan joʻnatiladi.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer (Imzo Wordmark bilan) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-wordmark" style="color: var(--color-on-dark); display: block; margin-bottom: var(--space-4);">Hulkaroy</span>
+          <p style="color: var(--color-sand); font-size: var(--fs-small);">
+            Sokin hashamat va nafislik uygʻunlashgan ayollar kiyimi onlayn doʻkoni.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Doʻkon</div>
+          <ul class="footer-links">
+            <li><a href="#yangiliklar" class="footer-link">Yangi kelganlar</a></li>
+            <li><a href="shop.html" class="footer-link">Barcha kiyimlar</a></li>
+            <li><a href="#kolleksiyalar" class="footer-link">Kolleksiyalar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Maʼlumot</div>
+          <ul class="footer-links">
+            <li><a href="delivery-returns.html" class="footer-link">Yetkazish va qaytarish</a></li>
+            <li><a href="size-guide.html" class="footer-link">Oʻlchamlar jadvali</a></li>
+            <li><a href="#manifest" class="footer-link">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Aloqa</div>
+          <ul class="footer-links">
+            <li><a href="tel:+998901234567" class="footer-link">+998 (90) 123-45-67</a></li>
+            <li><a href="https://t.me/hulkaroy" class="footer-link" target="_blank" rel="noopener">Telegram: @hulkaroy</a></li>
+            <li><a href="https://instagram.com/hulkaroy.uz" class="footer-link" target="_blank" rel="noopener">Instagram: @hulkaroy.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Imzo detali: gigant wordmark -->
+      <div class="footer-signature">
+        <div class="footer-big-wordmark">Hulkaroy</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hulkaroy. Barcha huquqlar himoyalangan.</span>
+        <span>Sokin hashamat — Toshkent</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Asosiy Skript -->
+  <script src="js/main.js"></script>
+</body>
+</html>

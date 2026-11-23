@@ -1,0 +1,412 @@
+/**
+ * pages.css
+ * Bosh sahifa va boshqa sahifalarning maxsus boʻlimlari stillari
+ */
+
+/* ==========================================================================
+   1. HERO BOʻLIMI
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: min(100svh, 56rem);
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  padding-bottom: var(--space-16);
+}
+
+.hero-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Yengil qoraytirish: matn oʻqilishi va WCAG kontrast uchun */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(27, 23, 20, 0.7) 0%,
+    rgba(27, 23, 20, 0.35) 40%,
+    rgba(27, 23, 20, 0.15) 100%
+  );
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.hero-inner {
+  max-width: 44rem;
+  color: var(--color-on-dark);
+}
+
+/* Mobilda matn markazlashtirilgan */
+@media (max-width: 767px) {
+  .hero-inner {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hero-inner .cta-link {
+    justify-content: center;
+  }
+}
+
+.hero-eyebrow {
+  color: var(--color-sand);
+  margin-bottom: var(--space-3);
+  display: block;
+}
+
+.hero-title {
+  color: var(--color-on-dark);
+  margin-bottom: var(--space-4);
+}
+
+.hero-desc {
+  color: var(--color-sand);
+  font-size: var(--fs-body);
+  margin-bottom: var(--space-8);
+  max-width: 38ch;
+}
+
+@media (max-width: 767px) {
+  .hero-desc {
+    margin-inline: auto;
+  }
+}
+
+.hero-cta {
+  color: var(--color-on-dark);
+}
+
+.hero-cta::after {
+  background-color: var(--color-on-dark);
+}
+
+/* ==========================================================================
+   2. BOʻLIMNING UMUMIY SARLAVHA VA ORALIGʻI
+   ========================================================================== */
+.section {
+  padding-block: var(--space-24);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--space-32);
+  }
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .section-header-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+/* ==========================================================================
+   3. TABLAR VA FILTRLAR (MATNLI)
+   ========================================================================== */
+.tab-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-8);
+  scrollbar-width: none;
+}
+
+.tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-soft);
+  padding: var(--space-1) 0;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background-color: var(--color-ink);
+  transition: width var(--dur-fast) var(--ease-out);
+}
+
+.tab-btn:hover {
+  color: var(--color-ink);
+}
+
+.tab-btn.is-active {
+  color: var(--color-ink);
+}
+
+.tab-btn.is-active::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. MAHSULOTLAR SETKASI VA ELEMENTI (KARTOCHKASIZ)
+   ========================================================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--space-6);
+    row-gap: var(--space-16);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: var(--space-8);
+  }
+}
+
+/* Kartochkasiz toza mahsulot elementi */
+.product-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.product-item:hover .product-img {
+  transform: scale(1.03);
+}
+
+/* Kichik status yorligʻi (stiker/badge emas) */
+.product-tag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  padding: 2px 6px;
+  border: 1px solid var(--color-line);
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.product-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.4;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.product-item:hover .product-title {
+  color: var(--color-accent);
+}
+
+.product-price {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rang kvadratlari (swatch) */
+.product-colors {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-2);
+}
+
+.color-swatch {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--color-line);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   5. MANIFEST BOʻLIMI (SOKIN HASHAMAT RUHI)
+   ========================================================================== */
+.manifest-section {
+  padding-block: var(--space-32);
+  text-align: center;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.manifest-inner {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.manifest-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3.25rem);
+  line-height: 1.25;
+  color: var(--color-ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-block: var(--space-6);
+}
+
+/* ==========================================================================
+   6. KOLLEKSIYALAR BOʻLIMI (EDITORIAL SETKA)
+   ========================================================================== */
+.collections-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .collections-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.collection-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.collection-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  margin-bottom: var(--space-6);
+}
+
+.collection-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.collection-card:hover .collection-img {
+  transform: scale(1.025);
+}
+
+.collection-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.collection-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   7. XIZMATLAR QATORI (IKONKASIZ, SOZLANGAN MATN)
+   ========================================================================== */
+.services-section {
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+    text-align: left;
+    gap: var(--space-12);
+  }
+}
+
+.service-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.service-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-ink);
+}
+
+.service-desc {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  line-height: 1.5;
+}
