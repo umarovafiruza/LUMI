@@ -69,18 +69,18 @@ Ikkita referens oʻrganilgan. Ular **nusxa olish uchun emas, material** sifatida
 ```css
 :root {
   /* Fon va yuzalar */
-  --color-bg:        #FAF8F5;  /* asosiy fon — iliq oq */
-  --color-surface:   #F1ECE4;  /* mahsulot rasmi foni, ikkinchi darajali yuza */
+  --color-bg:        #FFFFFF;  /* asosiy fon — toza oq */
+  --color-surface:   #F7F5F2;  /* mahsulot rasmi foni, ikkinchi darajali yuza */
   --color-sand:      #CDBFAE;  /* yumshoq urgʻu, ajratgichlar */
 
   /* Matn */
   --color-ink:       #1B1714;  /* asosiy matn, sarlavhalar */
   --color-ink-soft:  #6B625A;  /* ikkinchi darajali matn */
-  --color-line:      #DDD5CA;  /* ingichka chiziqlar (1px) */
+  --color-line:      #E5E1DB;  /* ingichka chiziqlar (1px) */
 
   /* Aksent (yagona) */
   --color-accent:    #4A1D25;  /* chuqur bordo */
-  --color-on-accent: #FAF8F5;
+  --color-on-accent: #FFFFFF;
 
   /* Teskari (footer, toʻq boʻlimlar) */
   --color-dark:      #1B1714;

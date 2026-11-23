@@ -280,6 +280,7 @@ V1 uchun tayyorlanishi kerak:
 | 2026-11-20 | V1 — faqat user tomoni, admin V2 da | 🔶 |
 | 2026-11-20 | V1 texnologiya: HTML + CSS + vanilla JS + GSAP | 🔶 |
 | 2026-11-20 | Buyurtma V1da Telegram orqali | 🔶 |
+| 2026-11-23 | Asosiy fon rangi toza oq (#FFFFFF) qilib belgilandi | ✅ |
 
 ---
 

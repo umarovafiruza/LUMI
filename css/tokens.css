@@ -5,16 +5,16 @@
 
 :root {
   /* 1. Rang tizimi */
-  --color-bg:        #FAF8F5;  /* Asosiy fon — iliq oq */
-  --color-surface:   #F1ECE4;  /* Mahsulot rasmi foni, ikkinchi darajali yuza */
+  --color-bg:        #FFFFFF;  /* Asosiy fon — toza oq */
+  --color-surface:   #F7F5F2;  /* Mahsulot rasmi foni, ikkinchi darajali yuza */
   --color-sand:      #CDBFAE;  /* Yumshoq urgʻu, ajratgichlar */
 
   --color-ink:       #1B1714;  /* Asosiy matn, sarlavhalar */
   --color-ink-soft:  #6B625A;  /* Ikkinchi darajali matn */
-  --color-line:      #DDD5CA;  /* Ingichka chiziqlar (1px) */
+  --color-line:      #E5E1DB;  /* Ingichka chiziqlar (1px) */
 
   --color-accent:    #4A1D25;  /* Chuqur bordo (yagona aksent) */
-  --color-on-accent: #FAF8F5;  /* Aksent ustidagi matn */
+  --color-on-accent: #FFFFFF;  /* Aksent ustidagi matn */
 
   --color-dark:      #1B1714;  /* Footer va toʻq boʻlimlar foni */
   --color-on-dark:   #EDE7DE;  /* Toʻq fon ustidagi matn */
