@@ -1,0 +1,54 @@
+[
+  {
+    "id": "HLK-8921",
+    "createdAt": "2026-11-25T11:30:00.000Z",
+    "customer": {
+      "name": "Dilnoza Karimova",
+      "phone": "+998 90 123 45 67",
+      "address": "Toshkent sh., Mirzo Ulugʻbek tumani, Mustaqillik shoh koʻchasi 15-uy",
+      "note": "Eshik qoʻngʻirogʻi ishlamaydi, kelganda qoʻngʻiroq qiling"
+    },
+    "items": [
+      {
+        "productId": "jun-palto-bordo",
+        "name": "Kuzgi jun palto",
+        "price": 890000,
+        "color": "Bordo",
+        "size": "M",
+        "qty": 1
+      }
+    ],
+    "total": 890000,
+    "status": "confirmed"
+  },
+  {
+    "id": "HLK-7412",
+    "createdAt": "2026-11-25T14:15:00.000Z",
+    "customer": {
+      "name": "Madina Rahimova",
+      "phone": "+998 93 987 65 43",
+      "address": "Toshkent sh., Chilonzor tumani, 9-mavze, 12-uy",
+      "note": "Soat 18:00 dan keyin yetkazilsin"
+    },
+    "items": [
+      {
+        "productId": "ipak-ko-ylak-bej",
+        "name": "Nafis ipak koʻylak",
+        "price": 640000,
+        "color": "Bej",
+        "size": "S",
+        "qty": 1
+      },
+      {
+        "productId": "kashmir-sviter-qum",
+        "name": "Kashmir sviter",
+        "price": 520000,
+        "color": "Sutrang",
+        "size": "S",
+        "qty": 1
+      }
+    ],
+    "total": 1160000,
+    "status": "new"
+  }
+]

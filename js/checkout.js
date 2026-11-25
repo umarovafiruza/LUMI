@@ -165,6 +165,28 @@ function setupFormValidation(cart) {
       total: subtotal
     });
 
+    const orderData = {
+      id: orderId,
+      createdAt: new Date().toISOString(),
+      customer: {
+        name: nameVal,
+        phone: phoneVal,
+        address: addressVal,
+        note: noteVal
+      },
+      items: cart.map(item => ({
+        productId: item.id || '',
+        name: item.name,
+        price: item.price,
+        color: item.color || '',
+        size: item.size || '',
+        qty: item.qty || 1,
+        image: item.image || ''
+      })),
+      total: subtotal,
+      status: 'new'
+    };
+
     // Sessiyaga buyurtmani saqlash (order-success sahifasi koʻrsatishi uchun)
     try {
       sessionStorage.setItem('last_order', JSON.stringify({
@@ -188,12 +210,20 @@ function setupFormValidation(cart) {
       console.error(e);
     }
 
-    // Telegram havolasini ochish
     const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(orderText)}`;
-    
-    // Foydalanuvchini Telegramga yoʻnaltirish va tasdiq sahifasiga oʻtish
-    window.open(telegramUrl, '_blank');
-    window.location.href = 'order-success.html';
+
+    // Server API ga buyurtmani yuborish (fondagi xavfsiz saqlash)
+    fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderData)
+    }).catch(err => {
+      console.warn('Server API ga buyurtma yozishda xatolik:', err);
+    }).finally(() => {
+      // Foydalanuvchini Telegramga yoʻnaltirish va tasdiq sahifasiga oʻtish
+      window.open(telegramUrl, '_blank');
+      window.location.href = 'order-success.html';
+    });
   });
 }
 

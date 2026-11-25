@@ -1,0 +1,650 @@
+/**
+ * admin.js
+ * Hulkaroy Admin Boshqaruv Tizimi
+ * Mahsulotlar (CRUD), Buyurtmalar (Status boshqaruvi), Statistika
+ */
+
+// Global holat
+let state = {
+  products: [],
+  orders: [],
+  currentTab: 'stats',
+  orderFilter: 'all',
+  productSearch: '',
+  productCategory: 'all'
+};
+
+const CATEGORY_NAMES = {
+  'coats': 'Paltolar',
+  'dresses': 'Koʻylaklar',
+  'knitwear': 'Trikotaj & Kashmir',
+  'pants': 'Shimlar'
+};
+
+const STATUS_LABELS = {
+  'new': 'Yangi',
+  'confirmed': 'Tasdiqlangan',
+  'shipping': 'Yetkazilmoqda',
+  'delivered': 'Yetkazildi',
+  'cancelled': 'Bekor qilingan'
+};
+
+// ==========================================================================
+// 1. INICIALIZATSIYA VA AVTORIZATSIYA
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  checkAuth();
+  setupEventListeners();
+});
+
+function checkAuth() {
+  const token = sessionStorage.getItem('hulkaroy_admin_token');
+  const loginView = document.getElementById('admin-login-view');
+  const dashboardView = document.getElementById('admin-dashboard-view');
+
+  if (token) {
+    loginView.style.display = 'none';
+    dashboardView.style.display = 'flex';
+    loadDashboard();
+  } else {
+    loginView.style.display = 'flex';
+    dashboardView.style.display = 'none';
+  }
+}
+
+function setupEventListeners() {
+  // Login form
+  const loginForm = document.getElementById('login-form');
+  if (loginForm) {
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      const errorEl = document.getElementById('login-error');
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          sessionStorage.setItem('hulkaroy_admin_token', data.token);
+          if (errorEl) errorEl.style.display = 'none';
+          checkAuth();
+          showToast('Tizimga muvaffaqiyatli kirildi');
+        } else {
+          if (errorEl) {
+            errorEl.textContent = data.message || 'Login yoki parol notoʻgʻri';
+            errorEl.style.display = 'block';
+          }
+        }
+      } catch (err) {
+        if (errorEl) {
+          errorEl.textContent = 'Server bilan bogʻlanishda xatolik yuz berdi';
+          errorEl.style.display = 'block';
+        }
+      }
+    });
+  }
+
+  // Logout
+  const logoutBtn = document.getElementById('admin-logout-btn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem('hulkaroy_admin_token');
+      checkAuth();
+      showToast('Tizimdan chiqildi');
+    });
+  }
+
+  // Nav tabs
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabName = btn.getAttribute('data-tab');
+      switchTab(tabName);
+    });
+  });
+
+  // Refresh buttons
+  const btnRefreshStats = document.getElementById('btn-refresh-stats');
+  if (btnRefreshStats) {
+    btnRefreshStats.addEventListener('click', () => loadDashboard(true));
+  }
+  const btnRefreshOrders = document.getElementById('btn-refresh-orders');
+  if (btnRefreshOrders) {
+    btnRefreshOrders.addEventListener('click', () => loadDashboard(true));
+  }
+
+  // Mahsulot qidiruv va filtrlash
+  const searchInput = document.getElementById('product-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      state.productSearch = e.target.value.toLowerCase();
+      applyProductFilters();
+    });
+  }
+
+  const categoryFilter = document.getElementById('product-category-filter');
+  if (categoryFilter) {
+    categoryFilter.addEventListener('change', (e) => {
+      state.productCategory = e.target.value;
+      applyProductFilters();
+    });
+  }
+
+  // Buyurtmalar status filtrlari
+  document.querySelectorAll('.order-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.order-filter-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state.orderFilter = btn.getAttribute('data-status');
+      renderOrders();
+    });
+  });
+
+  // Mahsulot qoʻshish modali
+  const btnAddProduct = document.getElementById('btn-add-product');
+  if (btnAddProduct) {
+    btnAddProduct.addEventListener('click', () => openProductModal());
+  }
+
+  const btnCloseModal = document.getElementById('btn-close-product-modal');
+  if (btnCloseModal) {
+    btnCloseModal.addEventListener('click', closeProductModal);
+  }
+  const btnCancelModal = document.getElementById('btn-cancel-product-modal');
+  if (btnCancelModal) {
+    btnCancelModal.addEventListener('click', closeProductModal);
+  }
+
+  // Modal forma saqlash
+  const productForm = document.getElementById('product-form');
+  if (productForm) {
+    productForm.addEventListener('submit', handleProductFormSubmit);
+  }
+}
+
+// ==========================================================================
+// 2. TABLARNI ALMASHTIRISH
+// ==========================================================================
+window.switchTab = function(tabName) {
+  state.currentTab = tabName;
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    btn.classList.toggle('is-active', btn.getAttribute('data-tab') === tabName);
+  });
+  document.querySelectorAll('.admin-section').forEach(sec => {
+    sec.classList.remove('is-active');
+  });
+  const activeSec = document.getElementById(`section-${tabName}`);
+  if (activeSec) activeSec.classList.add('is-active');
+};
+
+// ==========================================================================
+// 3. MAʼLUMOTLARNI YUKLASH VA SINXRONIZATSIYA
+// ==========================================================================
+async function loadDashboard(showNotification = false) {
+  try {
+    const [productsRes, ordersRes] = await Promise.all([
+      fetch('/api/products').then(r => r.json()),
+      fetch('/api/orders').then(r => r.json())
+    ]);
+
+    state.products = Array.isArray(productsRes) ? productsRes : [];
+    state.orders = Array.isArray(ordersRes) ? ordersRes : [];
+
+    renderStats();
+    applyProductFilters();
+    renderOrders();
+
+    if (showNotification) {
+      showToast('Maʼlumotlar yangilandi');
+    }
+  } catch (err) {
+    console.error('Maʼlumotlarni yuklashda xatolik:', err);
+    showToast('Maʼlumotlarni yuklab boʻlmadi', 'error');
+  }
+}
+
+// ==========================================================================
+// 4. STATISTIKA TABI
+// ==========================================================================
+function renderStats() {
+  const totalProducts = state.products.length;
+  const totalOrders = state.orders.length;
+  const newOrders = state.orders.filter(o => o.status === 'new').length;
+  
+  let totalRevenue = 0;
+  state.orders.forEach(o => {
+    if (o.status !== 'cancelled') {
+      totalRevenue += (o.total || 0);
+    }
+  });
+
+  document.getElementById('stat-total-products').textContent = totalProducts;
+  document.getElementById('stat-total-orders').textContent = totalOrders;
+  document.getElementById('stat-new-orders').textContent = newOrders;
+  document.getElementById('stat-total-revenue').textContent = formatPrice(totalRevenue);
+
+  // Oxirgi 5 ta buyurtma
+  const recentOrdersTbody = document.getElementById('recent-orders-tbody');
+  if (recentOrdersTbody) {
+    const recents = state.orders.slice(0, 5);
+    if (recents.length === 0) {
+      recentOrdersTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--color-ink-soft);">Hozircha buyurtmalar yoʻq</td></tr>`;
+    } else {
+      recentOrdersTbody.innerHTML = recents.map(o => {
+        const customerName = o.customer ? o.customer.name : 'Nomaʼlum';
+        const badgeClass = `badge-${o.status || 'new'}`;
+        const statusLabel = STATUS_LABELS[o.status] || o.status;
+        return `
+          <tr>
+            <td><strong>#${o.id}</strong></td>
+            <td>${escapeHtml(customerName)}</td>
+            <td style="font-variant-numeric: tabular-nums;">${formatPrice(o.total || 0)}</td>
+            <td><span class="badge-status ${badgeClass}">${statusLabel}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+
+  // Kategoriya taqsimoti
+  const catStatsContainer = document.getElementById('category-stats-list');
+  if (catStatsContainer) {
+    const catCounts = { coats: 0, dresses: 0, knitwear: 0, pants: 0 };
+    state.products.forEach(p => {
+      if (catCounts[p.category] !== undefined) {
+        catCounts[p.category]++;
+      }
+    });
+
+    catStatsContainer.innerHTML = Object.entries(catCounts).map(([catKey, count]) => {
+      const catTitle = CATEGORY_NAMES[catKey] || catKey;
+      const pct = totalProducts > 0 ? Math.round((count / totalProducts) * 100) : 0;
+      return `
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+            <span>${catTitle}</span>
+            <span style="font-weight: 500;">${count} dona (${pct}%)</span>
+          </div>
+          <div style="height: 4px; background: var(--color-canvas); width: 100%;">
+            <div style="height: 4px; background: var(--color-ink); width: ${pct}%;"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// ==========================================================================
+// 5. MAHSULOTLAR TABI VA CRUD
+// ==========================================================================
+function applyProductFilters() {
+  let list = [...state.products];
+
+  if (state.productCategory !== 'all') {
+    list = list.filter(p => p.category === state.productCategory);
+  }
+
+  if (state.productSearch) {
+    list = list.filter(p => 
+      p.name.toLowerCase().includes(state.productSearch) ||
+      p.id.toLowerCase().includes(state.productSearch)
+    );
+  }
+
+  renderProducts(list);
+}
+
+function renderProducts(productsList) {
+  const tbody = document.getElementById('products-table-tbody');
+  if (!tbody) return;
+
+  if (productsList.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--color-ink-soft); padding: var(--space-8);">Mahsulotlar topilmadi</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = productsList.map(prod => {
+    const mainImg = prod.images && prod.images.length > 0 ? prod.images[0] : '';
+    const catName = CATEGORY_NAMES[prod.category] || prod.category;
+    const sizes = Array.isArray(prod.sizes) ? prod.sizes.join(', ') : '-';
+    
+    // Ranglar roʻyxati
+    let colorsHtml = '-';
+    if (Array.isArray(prod.colors)) {
+      colorsHtml = prod.colors.map(c => {
+        const hex = c.hex || '#E5E5E5';
+        const name = c.name || '';
+        return `<span title="${name}" style="display:inline-block; width:12px; height:12px; background:${hex}; border:1px solid #ccc; margin-right:4px; vertical-align:middle;"></span>${escapeHtml(name)}`;
+      }).join(' ');
+    }
+
+    return `
+      <tr>
+        <td>
+          <img src="${mainImg}" alt="${escapeHtml(prod.name)}" class="product-thumb-cell" onerror="this.src='img/placeholder.svg'">
+        </td>
+        <td>
+          <div style="font-weight: 500; color: var(--color-ink);">${escapeHtml(prod.name)}</div>
+          <div style="font-size: 11px; color: var(--color-ink-soft); font-family: monospace;">ID: ${prod.id}</div>
+        </td>
+        <td><span style="font-size: 12px; color: var(--color-ink-soft);">${catName}</span></td>
+        <td style="font-variant-numeric: tabular-nums; font-weight: 500;">${formatPrice(prod.price)}</td>
+        <td style="font-size: 12px;">${sizes}</td>
+        <td style="font-size: 12px;">${colorsHtml}</td>
+        <td style="text-align: right; white-space: nowrap;">
+          <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="editProduct('${prod.id}')" style="margin-right: 4px;">
+            Tahrirlash
+          </button>
+          <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteProduct('${prod.id}')">
+            Oʻchirish
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// Modal ochish (Yangi mahsulot yoki Tahrirlash)
+window.openProductModal = function(product = null) {
+  const modal = document.getElementById('product-modal');
+  const title = document.getElementById('product-modal-title');
+  const form = document.getElementById('product-form');
+
+  form.reset();
+
+  if (product) {
+    title.textContent = 'Mahsulotni tahrirlash';
+    document.getElementById('field-product-id').value = product.id;
+    document.getElementById('field-product-name').value = product.name || '';
+    document.getElementById('field-product-category').value = product.category || 'coats';
+    document.getElementById('field-product-price').value = product.price || '';
+    document.getElementById('field-product-collection').value = product.collection || 'kuz-26';
+    document.getElementById('field-product-image').value = (product.images && product.images[0]) || '';
+    document.getElementById('field-product-desc').value = product.description || '';
+    document.getElementById('field-product-material').value = (product.details && product.details.material) || '';
+    document.getElementById('field-product-care').value = (product.details && product.details.care) || '';
+    document.getElementById('field-product-is-new').checked = !!product.isNew;
+    document.getElementById('field-product-is-featured').checked = !!product.isFeatured;
+
+    // Oʻlchamlar
+    const currentSizes = Array.isArray(product.sizes) ? product.sizes : [];
+    document.querySelectorAll('input[name="sizes"]').forEach(cb => {
+      cb.checked = currentSizes.includes(cb.value);
+    });
+
+    // Ranglar (Format: Nomi:Hex, Nomi:Hex)
+    if (Array.isArray(product.colors)) {
+      const colorStr = product.colors.map(c => `${c.name}:${c.hex}`).join(', ');
+      document.getElementById('field-product-colors').value = colorStr;
+    }
+  } else {
+    title.textContent = 'Yangi mahsulot qoʻshish';
+    document.getElementById('field-product-id').value = '';
+    document.getElementById('field-product-is-new').checked = true;
+    document.getElementById('field-product-is-featured').checked = false;
+  }
+
+  modal.classList.add('is-open');
+};
+
+window.closeProductModal = function() {
+  const modal = document.getElementById('product-modal');
+  if (modal) modal.classList.remove('is-open');
+};
+
+window.editProduct = function(productId) {
+  const prod = state.products.find(p => p.id === productId);
+  if (prod) {
+    openProductModal(prod);
+  }
+};
+
+window.deleteProduct = async function(productId) {
+  const prod = state.products.find(p => p.id === productId);
+  const name = prod ? prod.name : productId;
+
+  if (!confirm(`Haqiqatan ham "${name}" mahsulotini oʻchirmoqchimisiz?`)) {
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/products?id=${encodeURIComponent(productId)}`, {
+      method: 'DELETE'
+    });
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      showToast('Mahsulot muvaffaqiyatli oʻchirildi');
+      loadDashboard();
+    } else {
+      showToast(data.error || 'Mahsulotni oʻchirishda xatolik', 'error');
+    }
+  } catch (err) {
+    showToast('Server bilan bogʻlanishda xatolik', 'error');
+  }
+};
+
+async function handleProductFormSubmit(e) {
+  e.preventDefault();
+
+  const id = document.getElementById('field-product-id').value.trim();
+  const name = document.getElementById('field-product-name').value.trim();
+  const category = document.getElementById('field-product-category').value;
+  const price = parseInt(document.getElementById('field-product-price').value, 10);
+  const collection = document.getElementById('field-product-collection').value.trim() || 'kuz-26';
+  const imageUrl = document.getElementById('field-product-image').value.trim();
+  const description = document.getElementById('field-product-desc').value.trim();
+  const material = document.getElementById('field-product-material').value.trim();
+  const care = document.getElementById('field-product-care').value.trim();
+  const isNew = document.getElementById('field-product-is-new').checked;
+  const isFeatured = document.getElementById('field-product-is-featured').checked;
+
+  // Sizes
+  const sizes = [];
+  document.querySelectorAll('input[name="sizes"]:checked').forEach(cb => {
+    sizes.push(cb.value);
+  });
+
+  // Colors parsing ("Bordo:#4A1D25, Qum:#A9825A")
+  const colorsRaw = document.getElementById('field-product-colors').value.trim();
+  const colors = [];
+  if (colorsRaw) {
+    colorsRaw.split(',').forEach(part => {
+      const [cName, cHex] = part.split(':').map(s => s.trim());
+      if (cName) {
+        colors.push({
+          name: cName,
+          hex: cHex && cHex.startsWith('#') ? cHex : '#1B1714'
+        });
+      }
+    });
+  }
+
+  const payload = {
+    name,
+    category,
+    price,
+    collection,
+    currency: 'UZS',
+    sizes,
+    colors: colors.length > 0 ? colors : [{ name: 'Standart', hex: '#1B1714' }],
+    images: [imageUrl],
+    description,
+    details: { material, care },
+    isNew,
+    isFeatured
+  };
+
+  if (id) {
+    payload.id = id;
+  }
+
+  try {
+    const res = await fetch('/api/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      closeProductModal();
+      showToast(id ? 'Mahsulot yangilandi' : 'Yangi mahsulot qoʻshildi');
+      loadDashboard();
+    } else {
+      showToast(data.error || 'Saqlashda xatolik yuz berdi', 'error');
+    }
+  } catch (err) {
+    showToast('Server bilan bogʻlanishda xatolik', 'error');
+  }
+}
+
+// ==========================================================================
+// 6. BUYURTMALAR TABI VA STATUS BOSHQARUVI
+// ==========================================================================
+function renderOrders() {
+  const tbody = document.getElementById('orders-table-tbody');
+  if (!tbody) return;
+
+  let orders = [...state.orders];
+
+  if (state.orderFilter !== 'all') {
+    orders = orders.filter(o => o.status === state.orderFilter);
+  }
+
+  if (orders.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--color-ink-soft); padding: var(--space-8);">Ushbu holatda buyurtmalar mavjud emas</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = orders.map(order => {
+    const cust = order.customer || {};
+    const items = Array.isArray(order.items) ? order.items : [];
+    
+    // Tovarlar qisqartmasi
+    const itemsSummary = items.map(it => {
+      const varStr = [it.color, it.size].filter(Boolean).join(' / ');
+      return `<div>• ${escapeHtml(it.name)} ${varStr ? `(${varStr})` : ''} × <strong>${it.qty || 1}</strong></div>`;
+    }).join('');
+
+    const formattedDate = formatDate(order.createdAt);
+
+    return `
+      <tr>
+        <td>
+          <strong>#${order.id}</strong>
+        </td>
+        <td style="font-size: 12px; color: var(--color-ink-soft); white-space: nowrap;">
+          ${formattedDate}
+        </td>
+        <td>
+          <div style="font-weight: 500;">${escapeHtml(cust.name || 'Nomaʼlum')}</div>
+          <div><a href="tel:${cust.phone}" style="color: var(--color-ink); text-decoration: underline; font-size: 12px;">${cust.phone || '-'}</a></div>
+        </td>
+        <td style="font-size: 12px; max-width: 260px;">
+          <div>${escapeHtml(cust.address || '-')}</div>
+          ${cust.note ? `<div style="color: var(--color-terracotta); font-style: italic; margin-top: 2px;">💬 "${escapeHtml(cust.note)}"</div>` : ''}
+        </td>
+        <td style="font-size: 12px;">
+          ${itemsSummary}
+        </td>
+        <td style="font-variant-numeric: tabular-nums; font-weight: 500;">
+          ${formatPrice(order.total || 0)}
+        </td>
+        <td>
+          <select class="status-select" onchange="updateOrderStatus('${order.id}', this.value)">
+            <option value="new" ${order.status === 'new' ? 'selected' : ''}>Yangi</option>
+            <option value="confirmed" ${order.status === 'confirmed' ? 'selected' : ''}>Tasdiqlangan</option>
+            <option value="shipping" ${order.status === 'shipping' ? 'selected' : ''}>Yetkazilmoqda</option>
+            <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Yetkazildi</option>
+            <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Bekor qilingan</option>
+          </select>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+window.updateOrderStatus = async function(orderId, newStatus) {
+  try {
+    const res = await fetch('/api/orders', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: orderId, status: newStatus })
+    });
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      showToast(`Buyurtma #${orderId} holati oʻzgartirildi`);
+      // Mahalliy holatni yangilash
+      const order = state.orders.find(o => o.id === orderId);
+      if (order) order.status = newStatus;
+      renderStats();
+    } else {
+      showToast(data.error || 'Holatni yangilab boʻlmadi', 'error');
+    }
+  } catch (err) {
+    showToast('Server bilan bogʻlanishda xatolik', 'error');
+  }
+};
+
+// ==========================================================================
+// 7. YORDAMCHI FUNKSIYALAR
+// ==========================================================================
+function formatPrice(amount) {
+  return (amount || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' soʻm';
+}
+
+function formatDate(isoStr) {
+  if (!isoStr) return '-';
+  try {
+    const d = new Date(isoStr);
+    return d.toLocaleString('uz-UZ', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  } catch (e) {
+    return isoStr;
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>"']/g, m => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[m]);
+}
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('admin-toast-container');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = 'admin-toast';
+  if (type === 'error') {
+    toast.style.borderLeftColor = '#DC2626';
+  }
+
+  toast.innerHTML = `
+    <span>${message}</span>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}

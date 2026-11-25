@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Hulkaroy</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin-body">
+
+  <!-- =========================================================================
+       1. LOGIN VIEW
+       ========================================================================= -->
+  <div id="admin-login-view" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="admin-login-header">
+        <h1>Hulkaroy</h1>
+        <p>Boshqaruv Tizimi</p>
+      </div>
+
+      <div id="login-error" class="admin-login-error">
+        Login yoki parol notoʻgʻri kiritildi
+      </div>
+
+      <form id="login-form">
+        <div class="admin-form-group">
+          <label for="login-username">Login</label>
+          <input type="text" id="login-username" class="admin-input" required autocomplete="username" placeholder="admin" autofocus>
+        </div>
+        <div class="admin-form-group">
+          <label for="login-password">Parol</label>
+          <input type="password" id="login-password" class="admin-input" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="admin-btn" style="width: 100%; margin-top: var(--space-2);">
+          Tizimga kirish
+        </button>
+      </form>
+
+      <div style="margin-top: var(--space-6); text-align: center; font-size: 12px; color: var(--color-ink-soft);">
+        <p style="margin-bottom: var(--space-4);">Standart kirish: <strong>admin</strong> / <strong>hulkaroy2026</strong></p>
+        <a href="index.html" style="color: var(--color-ink); text-decoration: underline;">← Doʻkonga qaytish</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. DASHBOARD VIEW
+       ========================================================================= -->
+  <div id="admin-dashboard-view" class="admin-layout" style="display: none;">
+    <!-- Top Header -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand">
+          <h2>Hulkaroy</h2>
+          <span class="admin-badge-panel">Boshqaruv</span>
+        </div>
+
+        <nav class="admin-nav-tabs">
+          <button class="admin-tab-btn is-active" data-tab="stats">Statistika</button>
+          <button class="admin-tab-btn" data-tab="products">Mahsulotlar</button>
+          <button class="admin-tab-btn" data-tab="orders">Buyurtmalar</button>
+        </nav>
+
+        <div class="admin-header-actions">
+          <a href="index.html" target="_blank" class="admin-btn admin-btn-secondary admin-btn-sm">
+            Saytni ochish ↗
+          </a>
+          <button id="admin-logout-btn" class="admin-btn admin-btn-danger admin-btn-sm">
+            Chiqish
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- ==================== TAB 1: STATISTIKA ==================== -->
+      <section id="section-stats" class="admin-section is-active">
+        <div class="admin-section-header">
+          <div>
+            <h1 class="admin-section-title">Koʻrsatkichlar</h1>
+            <p style="color: var(--color-ink-soft); font-size: 13px; margin: 4px 0 0;">Doʻkon faoliyati va asosiy metrikalar</p>
+          </div>
+          <button class="admin-btn admin-btn-secondary admin-btn-sm" id="btn-refresh-stats">
+            Yangilash ↻
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Jami Mahsulotlar</div>
+            <div class="stat-val" id="stat-total-products">0</div>
+            <div class="stat-sub">Katalogdagi faol tovarlar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jami Buyurtmalar</div>
+            <div class="stat-val" id="stat-total-orders">0</div>
+            <div class="stat-sub">Qabul qilingan barcha buyurtmalar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Yangi Buyurtmalar</div>
+            <div class="stat-val" id="stat-new-orders" style="color: #B45309;">0</div>
+            <div class="stat-sub">Koʻrib chiqish kutilmoqda</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Jami Tushum</div>
+            <div class="stat-val" id="stat-total-revenue">0 soʻm</div>
+            <div class="stat-sub">Barcha buyurtmalar qiymati</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity Grid -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6);">
+          <div>
+            <div class="admin-section-header" style="margin-bottom: var(--space-3);">
+              <h3 style="font-family: var(--font-heading); font-size: 20px; margin: 0;">Oxirgi buyurtmalar</h3>
+              <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="switchTab('orders')">
+                Barchasini koʻrish →
+              </button>
+            </div>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Xaridor</th>
+                    <th>Summa</th>
+                    <th>Holat</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-orders-tbody">
+                  <tr><td colspan="4" style="text-align: center; color: var(--color-ink-soft);">Yuklanmoqda...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="admin-section-header" style="margin-bottom: var(--space-3);">
+              <h3 style="font-family: var(--font-heading); font-size: 20px; margin: 0;">Kategoriyalar</h3>
+            </div>
+            <div class="admin-table-container" style="padding: var(--space-4);">
+              <div id="category-stats-list" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                <!-- Dynamic category counts -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MAHSULOTLAR ==================== -->
+      <section id="section-products" class="admin-section">
+        <div class="admin-section-header">
+          <div>
+            <h1 class="admin-section-title">Mahsulotlar katalogi</h1>
+            <p style="color: var(--color-ink-soft); font-size: 13px; margin: 4px 0 0;">Doʻkondagi barcha kiyimlar va tovarlarni boshqarish</p>
+          </div>
+          <button id="btn-add-product" class="admin-btn">
+            + Yangi mahsulot qoʻshish
+          </button>
+        </div>
+
+        <!-- Filter bar -->
+        <div style="display: flex; gap: var(--space-4); margin-bottom: var(--space-5); flex-wrap: wrap;">
+          <input type="text" id="product-search-input" class="admin-input" placeholder="Mahsulot nomini qidirish..." style="max-width: 320px;">
+          <select id="product-category-filter" class="admin-input" style="max-width: 220px; cursor: pointer;">
+            <option value="all">Barcha kategoriyalar</option>
+            <option value="coats">Paltolar (Coats)</option>
+            <option value="dresses">Koʻylaklar (Dresses)</option>
+            <option value="knitwear">Trikotaj & Kashmir</option>
+            <option value="pants">Shimlar (Pants)</option>
+          </select>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Rasm</th>
+                <th>Nomi & ID</th>
+                <th>Kategoriya</th>
+                <th>Narxi</th>
+                <th>Oʻlchamlar</th>
+                <th>Ranglar</th>
+                <th style="text-align: right;">Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-tbody">
+              <tr><td colspan="7" style="text-align: center; color: var(--color-ink-soft); padding: var(--space-8);">Yuklanmoqda...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: BUYURTMALAR ==================== -->
+      <section id="section-orders" class="admin-section">
+        <div class="admin-section-header">
+          <div>
+            <h1 class="admin-section-title">Buyurtmalar roʻyxati</h1>
+            <p style="color: var(--color-ink-soft); font-size: 13px; margin: 4px 0 0;">Sayt orqali kelib tushgan barcha xaridlar</p>
+          </div>
+          <button class="admin-btn admin-btn-secondary admin-btn-sm" id="btn-refresh-orders">
+            Yangilash ↻
+          </button>
+        </div>
+
+        <!-- Order status tabs -->
+        <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-5); overflow-x: auto; padding-bottom: 4px;">
+          <button class="admin-btn admin-btn-secondary admin-btn-sm order-filter-btn is-active" data-status="all">Barchasi</button>
+          <button class="admin-btn admin-btn-secondary admin-btn-sm order-filter-btn" data-status="new">Yangi</button>
+          <button class="admin-btn admin-btn-secondary admin-btn-sm order-filter-btn" data-status="confirmed">Tasdiqlangan</button>
+          <button class="admin-btn admin-btn-secondary admin-btn-sm order-filter-btn" data-status="shipping">Yetkazilmoqda</button>
+          <button class="admin-btn admin-btn-secondary admin-btn-sm order-filter-btn" data-status="delivered">Yetkazildi</button>
+          <button class="admin-btn admin-btn-secondary admin-btn-sm order-filter-btn" data-status="cancelled">Bekor qilingan</button>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Sana</th>
+                <th>Xaridor</th>
+                <th>Manzil & Izoh</th>
+                <th>Tovarlar</th>
+                <th>Jami Summa</th>
+                <th>Holat</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-tbody">
+              <tr><td colspan="7" style="text-align: center; color: var(--color-ink-soft); padding: var(--space-8);">Yuklanmoqda...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: MAHSULOT QOʻSHISH / TAHRIRLASH
+       ========================================================================= -->
+  <div id="product-modal" class="admin-modal-overlay">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="product-modal-title">Yangi mahsulot qoʻshish</h3>
+        <button type="button" class="admin-modal-close" id="btn-close-product-modal">&times;</button>
+      </div>
+      <form id="product-form">
+        <div class="admin-modal-body">
+          <input type="hidden" id="field-product-id">
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label for="field-product-name">Mahsulot nomi *</label>
+              <input type="text" id="field-product-name" class="admin-input" required placeholder="Masalan: Kuzgi jun palto">
+            </div>
+            <div class="admin-form-group">
+              <label for="field-product-category">Kategoriya *</label>
+              <select id="field-product-category" class="admin-input" required>
+                <option value="coats">Paltolar (coats)</option>
+                <option value="dresses">Koʻylaklar (dresses)</option>
+                <option value="knitwear">Trikotaj & Kashmir (knitwear)</option>
+                <option value="pants">Shimlar (pants)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label for="field-product-price">Narxi (soʻmda) *</label>
+              <input type="number" id="field-product-price" class="admin-input" required min="1000" step="1000" placeholder="890000">
+            </div>
+            <div class="admin-form-group">
+              <label for="field-product-collection">Kolleksiya</label>
+              <input type="text" id="field-product-collection" class="admin-input" placeholder="kuz-26" value="kuz-26">
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="field-product-image">Asosiy rasm URL *</label>
+            <input type="url" id="field-product-image" class="admin-input" required placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="admin-form-group">
+            <label>Mavjud oʻlchamlar</label>
+            <div style="display: flex; gap: var(--space-4); margin-top: 6px;">
+              <label style="display: flex; align-items: center; gap: 6px; text-transform: none; cursor: pointer;">
+                <input type="checkbox" name="sizes" value="XS" checked> XS
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; text-transform: none; cursor: pointer;">
+                <input type="checkbox" name="sizes" value="S" checked> S
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; text-transform: none; cursor: pointer;">
+                <input type="checkbox" name="sizes" value="M" checked> M
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; text-transform: none; cursor: pointer;">
+                <input type="checkbox" name="sizes" value="L"> L
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; text-transform: none; cursor: pointer;">
+                <input type="checkbox" name="sizes" value="XL"> XL
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="field-product-colors">Ranglar (Format: Nomi:HEX, vergul bilan)</label>
+            <input type="text" id="field-product-colors" class="admin-input" placeholder="Bordo:#4A1D25, Qum:#A9825A">
+          </div>
+
+          <div class="admin-form-group">
+            <label for="field-product-desc">Tavsif</label>
+            <textarea id="field-product-desc" class="admin-input" rows="3" placeholder="Mahsulot haqida qisqacha maʼlumot..."></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label for="field-product-material">Material</label>
+              <input type="text" id="field-product-material" class="admin-input" placeholder="100% tabiiy ipak">
+            </div>
+            <div class="admin-form-group">
+              <label for="field-product-care">Parvarish</label>
+              <input type="text" id="field-product-care" class="admin-input" placeholder="Quruq tozalash">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: var(--space-6); margin-top: var(--space-2);">
+            <label style="display: flex; align-items: center; gap: 6px; text-transform: none; cursor: pointer; font-size: 13px;">
+              <input type="checkbox" id="field-product-is-new" checked> Yangi mahsulot (New)
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; text-transform: none; cursor: pointer; font-size: 13px;">
+              <input type="checkbox" id="field-product-is-featured"> Tavsiya etilgan (Featured)
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="admin-btn admin-btn-secondary" id="btn-cancel-product-modal">Bekor qilish</button>
+          <button type="submit" class="admin-btn">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notifications container -->
+  <div id="admin-toast-container" class="admin-toast-container"></div>
+
+  <!-- Admin JS logic -->
+  <script src="js/admin.js"></script>
+</body>
+</html>
