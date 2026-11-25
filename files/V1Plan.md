@@ -347,9 +347,20 @@ Natija: tayyor kod + qisqa izoh (nima qildi va nima uchun).
 
 ---
 
-## 8. Hozirgi holat va keyingi qadam
+## 8. Hozirgi holat va natija
 
 - ☑ Gʻoya va yoʻnalish muhokamasi
 - ☑ Referenslar oʻrganildi (Aura Autumn, Aurelle)
-- ☑ `design-context.md`, `project-context.md`, `V1Plan.md` yaratildi (v0.1)
-- ☐ **Keyingi qadam:** `project-context.md` 15-boʻlimdagi ochiq savollarga javob berish va `design-context.md` 16-boʻlimdagi dizayn qarorlarini yakunlash → Bosqich 0.
+- ☑ `design-context.md`, `project-context.md`, `V1Plan.md` yaratildi
+- ☑ **BOSQICH 0:** Tayyorgarlik, Git ombori va papkalar tuzilmasi
+- ☑ **BOSQICH 1:** Poydevor va dizayn tizimi (`tokens.css`, `base.css`, `components.css`, `styleguide.html`)
+- ☑ **BOSQICH 2:** Bosh sahifa (`index.html`, Hero, Yangi kelganlar, Manifest, Kolleksiyalar, Xizmatlar)
+- ☑ **BOSQICH 3:** Mahsulotlar katalogi (`shop.html`, `products.js`, filtrlar va saralash)
+- ☑ **BOSQICH 4:** Mahsulot sahifasi (`product.html`, `product-detail.js`, galereya, oʻlchamlar jadvali)
+- ☑ **BOSQICH 5:** Savat tizimi (`cart.html`, `cart.js`, localStorage mantiqi)
+- ☑ **BOSQICH 6:** Buyurtma berish (`checkout.html`, `checkout.js`, Telegram xabari, `order-success.html`)
+- ☑ **BOSQICH 7:** Statik sahifalar (`about.html`, `contact.html`, `delivery-returns.html`, `size-guide.html`, `404.html`)
+- ☑ **BOSQICH 8:** Animatsiya va sayqal (GSAP, ScrollTrigger, `animations.js`, imzo harakatlar)
+- ☑ **BOSQICH 9:** QA, optimizatsiya, Favicon, SEO (`sitemap.xml`, `robots.txt`), README yakunlandi
+
+**Holat:** ✅ V1 toʻliq yakunlandi va ishga tushirishga tayyor!
