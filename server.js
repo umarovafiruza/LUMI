@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 3000;
+const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 3000;
 const PUBLIC_DIR = __dirname;
 
 const MIME_TYPES = {
@@ -59,6 +59,20 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`Server ishlamoqda: http://localhost:${PORT}`);
-});
+function startServer(port) {
+  server.removeAllListeners('error');
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.log(`Port ${port} band. Port ${port + 1} tekshirilmoqda...`);
+      startServer(port + 1);
+    } else {
+      console.error('Server xatoligi:', err);
+    }
+  });
+
+  server.listen(port, () => {
+    console.log(`Hulkaroy serveri ishlamoqda: http://localhost:${port}`);
+  });
+}
+
+startServer(DEFAULT_PORT);

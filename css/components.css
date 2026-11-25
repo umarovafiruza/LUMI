@@ -181,7 +181,13 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-4);
+}
+
+@media (min-width: 480px) {
+  .header-actions {
+    gap: var(--space-6);
+  }
 }
 
 .action-link {
