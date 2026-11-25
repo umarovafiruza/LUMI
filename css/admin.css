@@ -194,6 +194,62 @@ body.admin-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-nav-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.admin-nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .admin-header-inner {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .admin-brand {
+    order: 1;
+  }
+  .admin-header-actions {
+    order: 2;
+  }
+  .admin-nav-tabs {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--color-border);
+    padding-top: 8px;
+    margin-top: 2px;
+    gap: 4px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .admin-tab-btn {
+    padding: 8px 12px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .admin-tab-btn.is-active::after {
+    bottom: -9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-header-actions .admin-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  .admin-brand h2 {
+    font-size: 20px;
+  }
 }
 
 .admin-brand {
@@ -346,19 +402,51 @@ body.admin-body {
 }
 
 /* ==========================================================================
-   DATA TABLES
+   DATA TABLES & DASHBOARD SPLIT
    ========================================================================== */
+.admin-dashboard-split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.admin-dashboard-split > div {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .admin-dashboard-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
 .admin-table-container {
   border: 1px solid var(--color-border);
   overflow-x: auto;
   background: #FFFFFF;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 100%;
 }
 
 .admin-table {
   width: 100%;
+  min-width: 820px;
   border-collapse: collapse;
   text-align: left;
   font-size: 14px;
+}
+
+.admin-table.table-compact {
+  min-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .admin-table.table-compact {
+    min-width: 440px;
+  }
 }
 
 .admin-table th {
@@ -377,6 +465,31 @@ body.admin-body {
   padding: 14px 16px;
   border-bottom: 1px solid var(--color-border);
   vertical-align: middle;
+}
+
+/* Price columns: never break into multiple lines */
+.admin-table td:nth-child(4),
+.admin-table td:nth-child(6),
+.cell-price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Specific column widths for orders and products */
+#orders-table-tbody td:nth-child(4) {
+  white-space: normal;
+  min-width: 200px;
+  max-width: 280px;
+  padding-right: 24px;
+}
+
+#orders-table-tbody td:nth-child(5) {
+  min-width: 180px;
+  white-space: normal;
+}
+
+.admin-table td:last-child {
+  white-space: nowrap;
 }
 
 .admin-table tbody tr:hover {

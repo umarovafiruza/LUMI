@@ -229,7 +229,7 @@ function renderStats() {
   let totalRevenue = 0;
   state.orders.forEach(o => {
     if (o.status !== 'cancelled') {
-      totalRevenue += (o.total || 0);
+      totalRevenue += (o.total || o.totalAmount || 0);
     }
   });
 
@@ -246,14 +246,15 @@ function renderStats() {
       recentOrdersTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--color-ink-soft);">Hozircha buyurtmalar yoʻq</td></tr>`;
     } else {
       recentOrdersTbody.innerHTML = recents.map(o => {
-        const customerName = o.customer ? o.customer.name : 'Nomaʼlum';
+        const customerName = (o.customer && o.customer.name) || o.customerName || 'Nomaʼlum';
         const badgeClass = `badge-${o.status || 'new'}`;
         const statusLabel = STATUS_LABELS[o.status] || o.status;
+        const total = o.total || o.totalAmount || 0;
         return `
           <tr>
             <td><strong>#${o.id}</strong></td>
             <td>${escapeHtml(customerName)}</td>
-            <td style="font-variant-numeric: tabular-nums;">${formatPrice(o.total || 0)}</td>
+            <td style="font-variant-numeric: tabular-nums; white-space: nowrap;">${formatPrice(total)}</td>
             <td><span class="badge-status ${badgeClass}">${statusLabel}</span></td>
           </tr>
         `;
@@ -571,6 +572,12 @@ function renderOrders() {
 
     const formattedDate = formatDate(order.createdAt);
 
+    const custName = (cust && cust.name) || order.customerName || order.name || 'Nomaʼlum';
+    const custPhone = (cust && cust.phone) || order.customerPhone || order.phone || '-';
+    const custAddress = (cust && cust.address) || order.customerAddress || order.address || '-';
+    const custNote = (cust && cust.note) || order.customerNote || order.note || '';
+    const totalAmount = order.total || order.totalAmount || 0;
+
     return `
       <tr>
         <td>
@@ -580,18 +587,18 @@ function renderOrders() {
           ${formattedDate}
         </td>
         <td>
-          <div style="font-weight: 500;">${escapeHtml(cust.name || 'Nomaʼlum')}</div>
-          <div><a href="tel:${cust.phone}" style="color: var(--color-ink); text-decoration: underline; font-size: 12px;">${cust.phone || '-'}</a></div>
+          <div style="font-weight: 500;">${escapeHtml(custName)}</div>
+          <div><a href="tel:${custPhone}" style="color: var(--color-ink); text-decoration: underline; font-size: 12px;">${custPhone}</a></div>
         </td>
         <td style="font-size: 12px; max-width: 260px;">
-          <div>${escapeHtml(cust.address || '-')}</div>
-          ${cust.note ? `<div style="color: var(--color-terracotta); font-style: italic; margin-top: 2px;">💬 "${escapeHtml(cust.note)}"</div>` : ''}
+          <div>${escapeHtml(custAddress)}</div>
+          ${custNote ? `<div style="color: var(--color-terracotta); font-style: italic; margin-top: 2px;">💬 "${escapeHtml(custNote)}"</div>` : ''}
         </td>
         <td style="font-size: 12px;">
           ${itemsSummary}
         </td>
-        <td style="font-variant-numeric: tabular-nums; font-weight: 500;">
-          ${formatPrice(order.total || 0)}
+        <td style="font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap;">
+          ${formatPrice(totalAmount)}
         </td>
         <td>
           <select class="status-select" onchange="updateOrderStatus('${order.id}', this.value)">
@@ -622,6 +629,7 @@ window.updateOrderStatus = async function(orderId, newStatus) {
       const order = state.orders.find(o => o.id === orderId);
       if (order) order.status = newStatus;
       renderStats();
+      renderOrders();
     } else {
       showToast(data.error || 'Holatni yangilab boʻlmadi', 'error');
     }
@@ -633,6 +641,11 @@ window.updateOrderStatus = async function(orderId, newStatus) {
 // ==========================================================================
 // 7. YORDAMCHI FUNKSIYALAR
 // ==========================================================================
+const UZ_MONTHS = [
+  'yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun',
+  'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'
+];
+
 function formatPrice(amount) {
   return (amount || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' soʻm';
 }
@@ -641,12 +654,12 @@ function formatDate(isoStr) {
   if (!isoStr) return '-';
   try {
     const d = new Date(isoStr);
-    return d.toLocaleString('uz-UZ', {
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
+    if (isNaN(d.getTime())) return isoStr;
+    const day = d.getDate();
+    const month = UZ_MONTHS[d.getMonth()] || '';
+    const hours = String(d.getHours()).padStart(2, '0');
+    const mins = String(d.getMinutes()).padStart(2, '0');
+    return `${day}-${month}, ${hours}:${mins}`;
   } catch (e) {
     return isoStr;
   }
