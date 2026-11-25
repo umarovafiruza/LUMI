@@ -1256,3 +1256,131 @@
   margin-block: var(--space-8);
   text-align: left;
 }
+
+/* ==========================================================================
+   13. STATIK SAHIFALAR (ABOUT, CONTACT, DELIVERY, SIZE-GUIDE, 404)
+   ========================================================================== */
+.static-header {
+  padding-top: calc(72px + var(--space-12));
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.static-content {
+  padding-block: var(--space-16);
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.static-section-block {
+  margin-bottom: var(--space-16);
+}
+
+.static-section-block:last-child {
+  margin-bottom: 0;
+}
+
+.static-block-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  color: var(--color-ink);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.static-lead-text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+  margin-bottom: var(--space-6);
+}
+
+.static-editorial-image {
+  margin-block: var(--space-12);
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.static-editorial-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 3 ustunli tamoyillar (Biz haqimizda) */
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .values-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.value-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.value-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-ink);
+}
+
+/* Aloqa sahifasi setkasi */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  padding-block: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .contact-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-16);
+  }
+}
+
+.contact-channels-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.contact-channel-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.contact-channel-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-soft);
+}
+
+.contact-channel-value {
+  font-size: 1.125rem;
+  color: var(--color-ink);
+}
+
+/* 404 sahifasi */
+.error-page-container {
+  min-height: calc(100vh - 350px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-24);
+  text-align: center;
+}

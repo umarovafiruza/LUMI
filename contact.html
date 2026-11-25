@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloqa — Hulkaroy ayollar kiyimi doʻkoni</title>
+  <meta name="description" content="Hulkaroy bilan bogʻlaning. Telefon, Telegram, Instagram va manzil maʼlumotlari.">
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stillar -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Mobil Menyu Overlay -->
+  <div class="mobile-menu" aria-label="Mobil Menyu">
+    <div class="mobile-menu-header">
+      <span class="brand-wordmark">Hulkaroy</span>
+      <button class="action-link" data-menu-close aria-label="Yopish">Yopish ✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html#yangiliklar" class="mobile-nav-link">Yangi</a>
+      <a href="shop.html" class="mobile-nav-link">Doʻkon</a>
+      <a href="index.html#kolleksiyalar" class="mobile-nav-link">Kolleksiyalar</a>
+      <a href="about.html" class="mobile-nav-link">Biz haqimizda</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span class="label">Toshkent, Oʻzbekiston</span>
+      <span class="label">Instagram · Telegram</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wordmark" aria-label="Hulkaroy bosh sahifasi">Hulkaroy</a>
+      
+      <nav class="site-nav" aria-label="Asosiy navigatsiya">
+        <a href="index.html#yangiliklar" class="nav-item">Yangi</a>
+        <a href="shop.html" class="nav-item">Doʻkon</a>
+        <a href="index.html#kolleksiyalar" class="nav-item">Kolleksiyalar</a>
+        <a href="about.html" class="nav-item">Biz haqimizda</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="shop.html" class="action-link" aria-label="Qidiruv">Qidiruv</a>
+        <a href="cart.html" class="action-link" aria-label="Savat">Savat (0)</a>
+        <button class="action-link menu-toggle" data-menu-toggle aria-label="Menyu">Menyu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sarlavha -->
+    <section class="static-header">
+      <div class="container">
+        <span class="eyebrow">Bogʻlanish</span>
+        <h1 class="display-title" style="margin-top: var(--space-2);">Aloqa</h1>
+      </div>
+    </section>
+
+    <!-- Asosiy Qism -->
+    <div class="container">
+      <div class="contact-layout">
+        
+        <!-- Chap tomonda: Aloqa maʼlumotlari -->
+        <div class="contact-channels-list">
+          <div>
+            <h2 class="h2" style="margin-bottom: var(--space-4);">Biz bilan bogʻlaning</h2>
+            <p>
+              Har qanday savol, maslahat yoki oʻlcham tanlash boʻyicha yordam kerak boʻlsa, biz sizga koʻmaklashishdan mamnunmiz.
+            </p>
+          </div>
+
+          <div class="contact-channel-item">
+            <span class="contact-channel-title">Telefon / Qoʻngʻiroqlar</span>
+            <a href="tel:+998901234567" class="contact-channel-value">+998 (90) 123-45-67</a>
+            <span style="font-size: var(--fs-small); color: var(--color-ink-soft);">Har kuni 10:00 dan 20:00 gacha</span>
+          </div>
+
+          <div class="contact-channel-item">
+            <span class="contact-channel-title">Telegram orqali tezkor yordam</span>
+            <a href="https://t.me/hulkaroy" target="_blank" rel="noopener" class="contact-channel-value" style="color: var(--color-accent);">@hulkaroy</a>
+            <span style="font-size: var(--fs-small); color: var(--color-ink-soft);">Menejerimiz 15 daqiqa ichida javob beradi</span>
+          </div>
+
+          <div class="contact-channel-item">
+            <span class="contact-channel-title">Instagram</span>
+            <a href="https://instagram.com/hulkaroy.uz" target="_blank" rel="noopener" class="contact-channel-value">@hulkaroy.uz</a>
+            <span style="font-size: var(--fs-small); color: var(--color-ink-soft);">Yangi obrazlar va video taqdimotlar</span>
+          </div>
+
+          <div class="contact-channel-item">
+            <span class="contact-channel-title">Manzil</span>
+            <span class="contact-channel-value">Toshkent shahri, Mirzo Ulugʻbek tumani, Mustaqillik shoh koʻchasi 15-uy</span>
+            <span style="font-size: var(--fs-small); color: var(--color-ink-soft);">Moʻljal: "Mustaqillik maydoni" metro bekati yaqinida</span>
+          </div>
+        </div>
+
+        <!-- Oʻng tomonda: Xabar yuborish formasi -->
+        <div style="background-color: var(--color-surface); border: 1px solid var(--color-line); padding: var(--space-8);">
+          <span class="eyebrow">Xabar qoldiring</span>
+          <h2 class="h3" style="margin-top: var(--space-2); margin-bottom: var(--space-6);">Sizga yordam berishimiz mumkinmi?</h2>
+          
+          <form id="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Ismingiz *</label>
+              <input type="text" id="contact-name" class="form-input" placeholder="Ismingizni kiriting" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-phone" class="form-label">Telefon yoki Telegram *</label>
+              <input type="text" id="contact-phone" class="form-input" placeholder="+998 ... yoki @username" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Xabaringiz *</label>
+              <textarea id="contact-message" class="form-input" rows="4" placeholder="Savol yoki taklifingizni yozing..." required style="resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%;">
+              Xabarni yuborish
+            </button>
+            <div id="contact-success" style="display: none; margin-top: var(--space-4); color: var(--color-ink); font-size: var(--fs-small); text-align: center;">
+              Rahmat! Xabaringiz qabul qilindi. Tez orada siz bilan bogʻlanamiz.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="margin-top: var(--space-24);">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand-wordmark" style="color: var(--color-on-dark); display: block; margin-bottom: var(--space-4);">Hulkaroy</span>
+          <p style="color: var(--color-sand); font-size: var(--fs-small);">
+            Sokin hashamat va nafislik uygʻunlashgan ayollar kiyimi onlayn doʻkoni.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Doʻkon</div>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=all" class="footer-link">Barcha kiyimlar</a></li>
+            <li><a href="shop.html?category=coats" class="footer-link">Paltolar</a></li>
+            <li><a href="shop.html?category=dresses" class="footer-link">Koʻylaklar</a></li>
+            <li><a href="shop.html?category=knitwear" class="footer-link">Trikotaj</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Maʼlumot</div>
+          <ul class="footer-links">
+            <li><a href="delivery-returns.html" class="footer-link">Yetkazish va qaytarish</a></li>
+            <li><a href="size-guide.html" class="footer-link">Oʻlchamlar jadvali</a></li>
+            <li><a href="about.html" class="footer-link">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Aloqa</div>
+          <ul class="footer-links">
+            <li><a href="tel:+998901234567" class="footer-link">+998 (90) 123-45-67</a></li>
+            <li><a href="https://t.me/hulkaroy" class="footer-link" target="_blank" rel="noopener">Telegram: @hulkaroy</a></li>
+            <li><a href="https://instagram.com/hulkaroy.uz" class="footer-link" target="_blank" rel="noopener">Instagram: @hulkaroy.uz</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-signature">
+        <div class="footer-big-wordmark">Hulkaroy</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Hulkaroy. Barcha huquqlar himoyalangan.</span>
+        <span>Sokin hashamat — Toshkent</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value;
+      const phone = document.getElementById('contact-phone').value;
+      const message = document.getElementById('contact-message').value;
+
+      const text = `📩 SAYTDAN YANGI XABAR\n\n👤 Ism: ${name}\n📞 Aloqa: ${phone}\n💬 Xabar: ${message}`;
+      window.open(`https://t.me/hulkaroy?text=${encodeURIComponent(text)}`, '_blank');
+
+      document.getElementById('contact-success').style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
