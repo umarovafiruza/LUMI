@@ -243,6 +243,7 @@ function toggleWishlist(productId) {
   }
   saveWishlist(list);
   updateWishlistButtons();
+  window.dispatchEvent(new CustomEvent('wishlist:updated', { detail: list }));
 }
 
 function updateWishlistButtons() {
@@ -260,6 +261,12 @@ function updateWishlistButtons() {
       btn.setAttribute('aria-label', 'Sevimlilarga qoʻshish');
     }
   });
+
+  // Headerdagi "Sevimlilar (N)" havolasini yangilash
+  const headerWishlistLinks = document.querySelectorAll('.header-actions a[href="wishlist.html"]');
+  headerWishlistLinks.forEach(link => {
+    link.textContent = `Sevimlilar (${list.length})`;
+  });
 }
 
 function initWishlist() {
@@ -275,4 +282,7 @@ function initWishlist() {
   updateWishlistButtons();
 }
 
+window.getWishlist = getWishlist;
+window.saveWishlist = saveWishlist;
 window.toggleWishlist = toggleWishlist;
+window.updateWishlistButtons = updateWishlistButtons;

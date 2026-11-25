@@ -32,6 +32,7 @@
       <a href="#yangiliklar" class="mobile-nav-link">Yangi</a>
       <a href="shop.html" class="mobile-nav-link">Doʻkon</a>
       <a href="collections.html" class="mobile-nav-link">Kolleksiyalar</a>
+      <a href="wishlist.html" class="mobile-nav-link">Sevimlilar</a>
       <a href="about.html" class="mobile-nav-link">Biz haqimizda</a>
     </nav>
     <div class="mobile-menu-footer">
@@ -54,6 +55,7 @@
 
       <div class="header-actions">
         <a href="shop.html" class="action-link" aria-label="Katalogdan qidirish">Qidiruv</a>
+        <a href="wishlist.html" class="action-link" aria-label="Sevimlilar">Sevimlilar (0)</a>
         <a href="cart.html" class="action-link" aria-label="Savatcha">Savat (0)</a>
         <button class="action-link menu-toggle" data-menu-toggle aria-label="Menyuni ochish">Menyu</button>
       </div>
@@ -115,17 +117,20 @@
           
           <!-- 1. Palto -->
           <article class="product-item" data-category="coats">
-            <a href="product.html?id=jun-palto-bordo" class="product-media" aria-label="Kuzgi jun palto">
-              <img 
-                src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&h=1067&q=80" 
-                alt="Kuzgi jun palto" 
-                class="product-img"
-                loading="lazy"
-                width="800"
-                height="1067"
-              >
-              <span class="product-tag">Yangi</span>
-            </a>
+            <div class="product-media" style="position: relative;">
+              <a href="product.html?id=jun-palto-bordo" aria-label="Kuzgi jun palto" style="display: block; width: 100%; height: 100%;">
+                <img 
+                  src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&h=1067&q=80" 
+                  alt="Kuzgi jun palto" 
+                  class="product-img"
+                  loading="lazy"
+                  width="800"
+                  height="1067"
+                >
+                <span class="product-tag">Yangi</span>
+              </a>
+              <button type="button" class="wishlist-btn" data-wishlist-id="jun-palto-bordo" aria-label="Sevimlilarga qoʻshish">♡</button>
+            </div>
             <div class="product-info">
               <a href="product.html?id=jun-palto-bordo" class="product-title">Kuzgi jun palto</a>
               <span class="product-price">890 000 soʻm</span>
@@ -138,17 +143,20 @@
 
           <!-- 2. Koʻylak -->
           <article class="product-item" data-category="dresses">
-            <a href="product.html?id=ipak-ko-ylak-bej" class="product-media" aria-label="Nafis ipak koʻylak">
-              <img 
-                src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&h=1067&q=80" 
-                alt="Nafis ipak koʻylak" 
-                class="product-img"
-                loading="lazy"
-                width="800"
-                height="1067"
-              >
-              <span class="product-tag">Yangi</span>
-            </a>
+            <div class="product-media" style="position: relative;">
+              <a href="product.html?id=ipak-ko-ylak-bej" aria-label="Nafis ipak koʻylak" style="display: block; width: 100%; height: 100%;">
+                <img 
+                  src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&h=1067&q=80" 
+                  alt="Nafis ipak koʻylak" 
+                  class="product-img"
+                  loading="lazy"
+                  width="800"
+                  height="1067"
+                >
+                <span class="product-tag">Yangi</span>
+              </a>
+              <button type="button" class="wishlist-btn" data-wishlist-id="ipak-ko-ylak-bej" aria-label="Sevimlilarga qoʻshish">♡</button>
+            </div>
             <div class="product-info">
               <a href="product.html?id=ipak-ko-ylak-bej" class="product-title">Nafis ipak koʻylak</a>
               <span class="product-price">640 000 soʻm</span>
@@ -161,16 +169,19 @@
 
           <!-- 3. Sviter -->
           <article class="product-item" data-category="knitwear">
-            <a href="product.html?id=kashmir-sviter-qum" class="product-media" aria-label="Kashmir sviter">
-              <img 
-                src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&h=1067&q=80" 
-                alt="Kashmir sviter" 
-                class="product-img"
-                loading="lazy"
-                width="800"
-                height="1067"
-              >
-            </a>
+            <div class="product-media" style="position: relative;">
+              <a href="product.html?id=kashmir-sviter-qum" aria-label="Kashmir sviter" style="display: block; width: 100%; height: 100%;">
+                <img 
+                  src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&h=1067&q=80" 
+                  alt="Kashmir sviter" 
+                  class="product-img"
+                  loading="lazy"
+                  width="800"
+                  height="1067"
+                >
+              </a>
+              <button type="button" class="wishlist-btn" data-wishlist-id="kashmir-sviter-qum" aria-label="Sevimlilarga qoʻshish">♡</button>
+            </div>
             <div class="product-info">
               <a href="product.html?id=kashmir-sviter-qum" class="product-title">Kashmir sviter</a>
               <span class="product-price">520 000 soʻm</span>
@@ -183,16 +194,19 @@
 
           <!-- 4. Shim -->
           <article class="product-item" data-category="pants">
-            <a href="product.html?id=klassik-shim-qora" class="product-media" aria-label="Keng bichimli jun shim">
-              <img 
-                src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&h=1067&q=80" 
-                alt="Keng bichimli jun shim" 
-                class="product-img"
-                loading="lazy"
-                width="800"
-                height="1067"
-              >
-            </a>
+            <div class="product-media" style="position: relative;">
+              <a href="product.html?id=klassik-shim-qora" aria-label="Keng bichimli jun shim" style="display: block; width: 100%; height: 100%;">
+                <img 
+                  src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&h=1067&q=80" 
+                  alt="Keng bichimli jun shim" 
+                  class="product-img"
+                  loading="lazy"
+                  width="800"
+                  height="1067"
+                >
+              </a>
+              <button type="button" class="wishlist-btn" data-wishlist-id="klassik-shim-qora" aria-label="Sevimlilarga qoʻshish">♡</button>
+            </div>
             <div class="product-info">
               <a href="product.html?id=klassik-shim-qora" class="product-title">Keng bichimli jun shim</a>
               <span class="product-price">430 000 soʻm</span>

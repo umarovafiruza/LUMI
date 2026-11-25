@@ -1,5 +1,38 @@
 [
   {
+    "name": "Palto",
+    "category": "coats",
+    "price": 200000,
+    "collection": "kuz-26",
+    "currency": "UZS",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "colors": [
+      {
+        "name": "Bordo",
+        "hex": "#4A1D25"
+      },
+      {
+        "name": "Qum",
+        "hex": "#A9825A"
+      }
+    ],
+    "images": [
+      "img/uploads/product-1795615110820-9409.jpg"
+    ],
+    "description": "",
+    "details": {
+      "material": "",
+      "care": ""
+    },
+    "isNew": true,
+    "isFeatured": false,
+    "id": "palto-698"
+  },
+  {
     "id": "jun-palto-bordo",
     "name": "Kuzgi jun palto",
     "category": "coats",
