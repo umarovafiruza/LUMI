@@ -1,13 +1,17 @@
 /**
  * main.js
- * Saytning umumiy mantiqiy qismi (Header skroll, Mobil menyu, Tablar)
+ * Saytning umumiy mantiqiy qismi (Header skroll, Mobil menyu, Tablar, Jonli Qidiruv, Sevimlilar)
  */
+
+let cachedProducts = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initMobileMenu();
   initTabs();
   updateGlobalCartCount();
+  initSearchModal();
+  initWishlist();
 });
 
 function updateGlobalCartCount() {
@@ -91,3 +95,184 @@ function initTabs() {
     });
   });
 }
+
+/* ==========================================================================
+   JONLI QIDIRUV MODALI (LIVE SEARCH)
+   ========================================================================== */
+function initSearchModal() {
+  // Qidiruv modalini sahifaga joylashtirish (agar mavjud boʻlmasa)
+  if (!document.getElementById('search-modal')) {
+    const modalHtml = `
+      <div class="search-modal" id="search-modal" aria-label="Qidiruv oynasi">
+        <div class="search-modal-header">
+          <span class="brand-wordmark">Hulkaroy</span>
+          <button class="action-link" id="search-close-btn" aria-label="Qidiruvni yopish">Yopish ✕</button>
+        </div>
+        <div class="search-input-wrapper">
+          <input type="text" class="search-main-input" id="search-main-input" placeholder="Mahsulot yoki toʻplam nomi..." autocomplete="off">
+          <span class="label" style="display: block; margin-top: var(--space-3); color: var(--color-ink-soft);">
+            Tavsiya: Palto, Koʻylak, Sviter, Shim, Jun...
+          </span>
+        </div>
+        <div class="search-results-container">
+          <div class="products-grid" id="search-results-grid"></div>
+          <div class="search-empty-text" id="search-placeholder-text">Qidirmoqchi boʻlgan kiyim nomini yozing.</div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+  }
+
+  const searchModal = document.getElementById('search-modal');
+  const searchInput = document.getElementById('search-main-input');
+  const searchCloseBtn = document.getElementById('search-close-btn');
+  const resultsGrid = document.getElementById('search-results-grid');
+  const placeholderText = document.getElementById('search-placeholder-text');
+
+  const openSearch = (e) => {
+    if (e) e.preventDefault();
+    searchModal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => searchInput.focus(), 100);
+    loadSearchData();
+  };
+
+  const closeSearch = () => {
+    searchModal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+
+  // Headerdagi barcha Qidiruv tugmalarini ulaymiz
+  const searchButtons = document.querySelectorAll('[aria-label="Qidiruv"], [aria-label="Katalogdan qidirish"], [data-search-toggle]');
+  searchButtons.forEach(btn => {
+    btn.addEventListener('click', openSearch);
+  });
+
+  if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearch);
+
+  // Esc bosilganda yopish
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchModal.classList.contains('is-open')) {
+      closeSearch();
+    }
+  });
+
+  // Real vaqtda qidirish
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      if (!query) {
+        resultsGrid.innerHTML = '';
+        placeholderText.style.display = 'block';
+        placeholderText.textContent = 'Qidirmoqchi boʻlgan kiyim nomini yozing.';
+        return;
+      }
+
+      if (!cachedProducts) return;
+
+      const matched = cachedProducts.filter(item => {
+        const nameMatch = item.name.toLowerCase().includes(query);
+        const descMatch = (item.description || '').toLowerCase().includes(query);
+        const catMatch = (item.category || '').toLowerCase().includes(query);
+        return nameMatch || descMatch || catMatch;
+      });
+
+      if (matched.length === 0) {
+        resultsGrid.innerHTML = '';
+        placeholderText.style.display = 'block';
+        placeholderText.textContent = `“${query}” boʻyicha hech qanday mahsulot topilmadi.`;
+      } else {
+        placeholderText.style.display = 'none';
+        resultsGrid.innerHTML = matched.map(product => {
+          const price = product.price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' soʻm';
+          return `
+            <article class="product-item">
+              <a href="product.html?id=${product.id}" class="product-media" aria-label="${product.name}">
+                <img src="${product.images[0]}" alt="${product.name}" loading="lazy" width="800" height="1067">
+                ${product.isNew ? '<span class="product-tag">Yangi</span>' : ''}
+              </a>
+              <div class="product-info">
+                <a href="product.html?id=${product.id}" class="product-title">${product.name}</a>
+                <span class="product-price">${price}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    });
+  }
+}
+
+async function loadSearchData() {
+  if (cachedProducts) return;
+  try {
+    const res = await fetch('data/products.json');
+    if (res.ok) {
+      cachedProducts = await res.json();
+    }
+  } catch (e) {
+    console.error('Qidiruv uchun maʼlumot yuklanmadi', e);
+  }
+}
+
+/* ==========================================================================
+   SEVIMLILAR (WISHLIST) MANTIQI
+   ========================================================================== */
+function getWishlist() {
+  try {
+    const raw = localStorage.getItem('hulkaroy_wishlist');
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveWishlist(list) {
+  try {
+    localStorage.setItem('hulkaroy_wishlist', JSON.stringify(list));
+  } catch (e) {}
+}
+
+function toggleWishlist(productId) {
+  let list = getWishlist();
+  const index = list.indexOf(productId);
+  if (index > -1) {
+    list.splice(index, 1);
+  } else {
+    list.push(productId);
+  }
+  saveWishlist(list);
+  updateWishlistButtons();
+}
+
+function updateWishlistButtons() {
+  const list = getWishlist();
+  const buttons = document.querySelectorAll('[data-wishlist-id]');
+  buttons.forEach(btn => {
+    const id = btn.getAttribute('data-wishlist-id');
+    if (list.includes(id)) {
+      btn.classList.add('is-active');
+      btn.textContent = '♥';
+      btn.setAttribute('aria-label', 'Sevimlilardan oʻchirish');
+    } else {
+      btn.classList.remove('is-active');
+      btn.textContent = '♡';
+      btn.setAttribute('aria-label', 'Sevimlilarga qoʻshish');
+    }
+  });
+}
+
+function initWishlist() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-wishlist-id]');
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = btn.getAttribute('data-wishlist-id');
+      toggleWishlist(id);
+    }
+  });
+  updateWishlistButtons();
+}
+
+window.toggleWishlist = toggleWishlist;

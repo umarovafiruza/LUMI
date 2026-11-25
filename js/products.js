@@ -211,17 +211,20 @@ function renderCatalog() {
 
     return `
       <article class="product-item">
-        <a href="product.html?id=${product.id}" class="product-media" aria-label="${product.name}">
-          <img 
-            src="${product.images[0]}" 
-            alt="${product.name}" 
-            class="product-img"
-            loading="lazy"
-            width="800"
-            height="1067"
-          >
-          ${tagHtml}
-        </a>
+        <div class="product-media" style="position: relative;">
+          <a href="product.html?id=${product.id}" aria-label="${product.name}" style="display: block; width: 100%; height: 100%;">
+            <img 
+              src="${product.images[0]}" 
+              alt="${product.name}" 
+              class="product-img"
+              loading="lazy"
+              width="800"
+              height="1067"
+            >
+            ${tagHtml}
+          </a>
+          <button type="button" class="wishlist-btn" data-wishlist-id="${product.id}" aria-label="Sevimlilarga qoʻshish">♡</button>
+        </div>
         <div class="product-info">
           <a href="product.html?id=${product.id}" class="product-title">${product.name}</a>
           <span class="product-price">${formattedPrice}</span>
@@ -230,6 +233,10 @@ function renderCatalog() {
       </article>
     `;
   }).join('');
+
+  if (window.updateWishlistButtons) {
+    window.updateWishlistButtons();
+  }
 }
 
 function formatPrice(amount) {
