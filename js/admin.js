@@ -160,6 +160,16 @@ function setupEventListeners() {
     btnCancelModal.addEventListener('click', closeProductModal);
   }
 
+  // Modal foniga (overlay) bosganda yopish
+  const productModal = document.getElementById('product-modal');
+  if (productModal) {
+    productModal.addEventListener('click', (e) => {
+      if (e.target === productModal) {
+        closeProductModal();
+      }
+    });
+  }
+
   // Modal forma saqlash
   const productForm = document.getElementById('product-form');
   if (productForm) {
@@ -355,11 +365,11 @@ window.openProductModal = function(product = null) {
   const title = document.getElementById('product-modal-title');
   const form = document.getElementById('product-form');
 
-  form.reset();
+  if (form) form.reset();
 
   if (product) {
-    title.textContent = 'Mahsulotni tahrirlash';
-    document.getElementById('field-product-id').value = product.id;
+    if (title) title.textContent = 'Mahsulotni tahrirlash';
+    document.getElementById('field-product-id').value = product.id || '';
     document.getElementById('field-product-name').value = product.name || '';
     document.getElementById('field-product-category').value = product.category || 'coats';
     document.getElementById('field-product-price').value = product.price || '';
@@ -381,15 +391,35 @@ window.openProductModal = function(product = null) {
     if (Array.isArray(product.colors)) {
       const colorStr = product.colors.map(c => `${c.name}:${c.hex}`).join(', ');
       document.getElementById('field-product-colors').value = colorStr;
+    } else {
+      document.getElementById('field-product-colors').value = '';
     }
   } else {
-    title.textContent = 'Yangi mahsulot qoʻshish';
+    if (title) title.textContent = 'Yangi mahsulot qoʻshish';
     document.getElementById('field-product-id').value = '';
+    document.getElementById('field-product-name').value = '';
+    document.getElementById('field-product-category').value = 'coats';
+    document.getElementById('field-product-price').value = '';
+    document.getElementById('field-product-collection').value = 'kuz-26';
+    document.getElementById('field-product-image').value = '';
+    document.getElementById('field-product-desc').value = '';
+    document.getElementById('field-product-material').value = '';
+    document.getElementById('field-product-care').value = '';
+    document.getElementById('field-product-colors').value = 'Bordo:#4A1D25, Qum:#A9825A';
     document.getElementById('field-product-is-new').checked = true;
     document.getElementById('field-product-is-featured').checked = false;
+
+    // Standart oʻlchamlar
+    document.querySelectorAll('input[name="sizes"]').forEach(cb => {
+      cb.checked = ['XS', 'S', 'M'].includes(cb.value);
+    });
   }
 
-  modal.classList.add('is-open');
+  if (modal) {
+    modal.classList.add('is-open');
+    const modalBody = modal.querySelector('.admin-modal-body');
+    if (modalBody) modalBody.scrollTop = 0;
+  }
 };
 
 window.closeProductModal = function() {
@@ -444,6 +474,11 @@ async function handleProductFormSubmit(e) {
   const isNew = document.getElementById('field-product-is-new').checked;
   const isFeatured = document.getElementById('field-product-is-featured').checked;
 
+  if (!name || isNaN(price) || price <= 0) {
+    showToast('Iltimos, mahsulot nomi va toʻgʻri narxini kiriting', 'error');
+    return;
+  }
+
   // Sizes
   const sizes = [];
   document.querySelectorAll('input[name="sizes"]:checked').forEach(cb => {
@@ -465,15 +500,17 @@ async function handleProductFormSubmit(e) {
     });
   }
 
+  const finalImageUrl = imageUrl || 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&h=1067&q=80';
+
   const payload = {
     name,
     category,
     price,
     collection,
     currency: 'UZS',
-    sizes,
+    sizes: sizes.length > 0 ? sizes : ['S', 'M'],
     colors: colors.length > 0 ? colors : [{ name: 'Standart', hex: '#1B1714' }],
-    images: [imageUrl],
+    images: [finalImageUrl],
     description,
     details: { material, care },
     isNew,

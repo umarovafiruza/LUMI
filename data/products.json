@@ -41,45 +41,6 @@
     "isFeatured": true
   },
   {
-    "id": "ipak-ko-ylak-bej",
-    "name": "Nafis ipak koʻylak",
-    "category": "dresses",
-    "collection": "kuz-26",
-    "price": 640000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Qum / Bej",
-        "hex": "#CDBFAE"
-      },
-      {
-        "name": "Qora",
-        "hex": "#1B1714"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "S": 3,
-      "M": 4,
-      "L": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&h=1067&q=80",
-      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Har qanday marosim va sokin oqshomlar uchun mos keluvchi, qomatga mayin tushadigan tabiiy ipak koʻylak.",
-    "details": {
-      "material": "100% tabiiy ipak",
-      "care": "Qoʻlda 30°C haroratda yuvish yoki quruq tozalash"
-    },
-    "isNew": true,
-    "isFeatured": true
-  },
-  {
     "id": "kashmir-sviter-qum",
     "name": "Kashmir sviter",
     "category": "knitwear",
@@ -152,78 +113,6 @@
     },
     "isNew": false,
     "isFeatured": false
-  },
-  {
-    "id": "maksi-plash-bej",
-    "name": "Kamarli klassik plash",
-    "category": "coats",
-    "collection": "kuz-26",
-    "price": 780000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Bej",
-        "hex": "#CDBFAE"
-      },
-      {
-        "name": "Qora",
-        "hex": "#1B1714"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "S": 2,
-      "M": 3,
-      "L": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Yomgʻir va shamoldan himoyalovchi suv oʻtkazmas matodan tikilgan, qomatni chiroyli koʻrsatuvchi kamarli trench-plash.",
-    "details": {
-      "material": "100% paxta va himoya qoplamasi",
-      "care": "Quruq tozalash yoki ehtiyotkorona yuvish"
-    },
-    "isNew": true,
-    "isFeatured": false
-  },
-  {
-    "id": "minimal-koylak-qora",
-    "name": "Qora kechki libos",
-    "category": "dresses",
-    "collection": "kuz-26",
-    "price": 690000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Qora",
-        "hex": "#1B1714"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "stock": {
-      "XS": 1,
-      "S": 3,
-      "M": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Toza siluet va chuqur qora rang. Nozik bichim va orqa tomondagi yashirin qulfli elegant koʻylak.",
-    "details": {
-      "material": "95% krepdishin, 5% elastan",
-      "care": "Quruq tozalash tavsiya etiladi"
-    },
-    "isNew": false,
-    "isFeatured": true
   },
   {
     "id": "kardigan-sutrang",

@@ -165,7 +165,7 @@
             <h1 class="admin-section-title">Mahsulotlar katalogi</h1>
             <p style="color: var(--color-ink-soft); font-size: 13px; margin: 4px 0 0;">Doʻkondagi barcha kiyimlar va tovarlarni boshqarish</p>
           </div>
-          <button id="btn-add-product" class="admin-btn">
+          <button id="btn-add-product" type="button" class="admin-btn" onclick="openProductModal()">
             + Yangi mahsulot qoʻshish
           </button>
         </div>
@@ -254,7 +254,7 @@
     <div class="admin-modal">
       <div class="admin-modal-header">
         <h3 id="product-modal-title">Yangi mahsulot qoʻshish</h3>
-        <button type="button" class="admin-modal-close" id="btn-close-product-modal">&times;</button>
+        <button type="button" class="admin-modal-close" id="btn-close-product-modal" onclick="closeProductModal()">&times;</button>
       </div>
       <form id="product-form">
         <div class="admin-modal-body">
@@ -345,7 +345,7 @@
         </div>
 
         <div class="admin-modal-footer">
-          <button type="button" class="admin-btn admin-btn-secondary" id="btn-cancel-product-modal">Bekor qilish</button>
+          <button type="button" class="admin-btn admin-btn-secondary" id="btn-cancel-product-modal" onclick="closeProductModal()">Bekor qilish</button>
           <button type="submit" class="admin-btn">Saqlash</button>
         </div>
       </form>
