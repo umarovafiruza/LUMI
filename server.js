@@ -216,6 +216,50 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  // 4. Rasm yuklash API (/api/upload)
+  if (pathname === '/api/upload' && req.method === 'POST') {
+    try {
+      const { filename, data } = await readJsonBody(req);
+      if (!data) {
+        return sendJson(res, 400, { error: 'Rasm maʼlumoti (base64) topilmadi' });
+      }
+
+      // Base64 maʼlumotni parslash
+      const matches = data.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+      let buffer;
+      let extension = '.jpg';
+
+      if (matches && matches.length === 3) {
+        const mime = matches[1];
+        if (mime.includes('png')) extension = '.png';
+        else if (mime.includes('webp')) extension = '.webp';
+        else if (mime.includes('svg')) extension = '.svg';
+        buffer = Buffer.from(matches[2], 'base64');
+      } else {
+        buffer = Buffer.from(data, 'base64');
+        if (filename && path.extname(filename)) {
+          extension = path.extname(filename).toLowerCase();
+        }
+      }
+
+      const uploadDir = path.join(PUBLIC_DIR, 'img', 'uploads');
+      if (!fs.existsSync(uploadDir)) {
+        fs.mkdirSync(uploadDir, { recursive: true });
+      }
+
+      const uniqueName = `product-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}${extension}`;
+      const filePath = path.join(uploadDir, uniqueName);
+
+      fs.writeFileSync(filePath, buffer);
+      const publicUrl = `img/uploads/${uniqueName}`;
+
+      return sendJson(res, 200, { success: true, url: publicUrl });
+    } catch (e) {
+      console.error('Rasm yuklashda xatolik:', e);
+      return sendJson(res, 500, { error: 'Rasmni saqlashda server xatoligi yuz berdi' });
+    }
+  }
+
   // =========================================================================
   // STATIK FAYLLAR
   // =========================================================================

@@ -664,6 +664,88 @@ body.admin-body {
 }
 
 /* ==========================================================================
+   IMAGE UPLOAD & PREVIEW
+   ========================================================================== */
+.image-upload-wrapper {
+  margin-top: 4px;
+}
+
+.image-dropzone {
+  border: 1px dashed var(--color-border);
+  background-color: var(--color-canvas);
+  padding: 16px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-dropzone:hover,
+.image-dropzone.is-dragover {
+  border-color: var(--color-ink);
+  background-color: #FFFFFF;
+}
+
+.dropzone-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dropzone-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.dropzone-text {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropzone-text strong {
+  font-size: 13px;
+  color: var(--color-ink);
+  letter-spacing: 0.02em;
+}
+
+.dropzone-text span {
+  font-size: 11px;
+  color: var(--color-ink-soft);
+}
+
+.image-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+}
+
+.image-preview-thumb {
+  width: 56px;
+  height: 75px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-canvas);
+}
+
+.image-preview-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.image-preview-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: #065F46;
+}
+
+/* ==========================================================================
    TOAST NOTIFICATIONS
    ========================================================================== */
 .admin-toast-container {

@@ -175,6 +175,9 @@ function setupEventListeners() {
   if (productForm) {
     productForm.addEventListener('submit', handleProductFormSubmit);
   }
+
+  // Qurilmadan rasm yuklash va preview
+  setupImageUploadHandlers();
 }
 
 // ==========================================================================
@@ -416,12 +419,152 @@ window.openProductModal = function(product = null) {
     });
   }
 
+  // Rasm preview holatini yangilash
+  const dropzone = document.getElementById('image-dropzone');
+  const previewContainer = document.getElementById('image-preview-container');
+  const previewImg = document.getElementById('image-preview-img');
+  const previewStatus = document.getElementById('image-preview-status');
+  const fileInput = document.getElementById('field-product-file');
+  if (fileInput) fileInput.value = '';
+
+  const initialImg = product && product.images && product.images[0];
+  if (initialImg) {
+    if (previewImg) previewImg.src = initialImg;
+    if (previewContainer) previewContainer.style.display = 'flex';
+    if (dropzone) dropzone.style.display = 'none';
+    if (previewStatus) previewStatus.textContent = '✓ Joriy rasm';
+  } else {
+    if (previewImg) previewImg.src = '';
+    if (previewContainer) previewContainer.style.display = 'none';
+    if (dropzone) dropzone.style.display = 'flex';
+  }
+
   if (modal) {
     modal.classList.add('is-open');
     const modalBody = modal.querySelector('.admin-modal-body');
     if (modalBody) modalBody.scrollTop = 0;
   }
 };
+
+function setupImageUploadHandlers() {
+  const dropzone = document.getElementById('image-dropzone');
+  const fileInput = document.getElementById('field-product-file');
+  const previewContainer = document.getElementById('image-preview-container');
+  const previewImg = document.getElementById('image-preview-img');
+  const previewStatus = document.getElementById('image-preview-status');
+  const urlInput = document.getElementById('field-product-image');
+  const btnRemove = document.getElementById('btn-remove-preview');
+
+  if (!dropzone || !fileInput) return;
+
+  // Dropzone click
+  dropzone.addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  // Drag and drop hodisalari
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('is-dragover');
+  });
+
+  dropzone.addEventListener('dragleave', () => {
+    dropzone.classList.remove('is-dragover');
+  });
+
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('is-dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      handleProductImageFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  // File input change
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files.length > 0) {
+      handleProductImageFile(fileInput.files[0]);
+    }
+  });
+
+  // URL input change
+  if (urlInput) {
+    urlInput.addEventListener('input', () => {
+      const val = urlInput.value.trim();
+      if (val) {
+        if (previewImg) previewImg.src = val;
+        if (previewContainer) previewContainer.style.display = 'flex';
+        if (dropzone) dropzone.style.display = 'none';
+        if (previewStatus) previewStatus.textContent = '✓ Havola kiritildi';
+      } else {
+        if (previewContainer) previewContainer.style.display = 'none';
+        if (dropzone) dropzone.style.display = 'flex';
+      }
+    });
+  }
+
+  // Remove / change image
+  if (btnRemove) {
+    btnRemove.addEventListener('click', () => {
+      fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      if (previewImg) previewImg.src = '';
+      if (previewContainer) previewContainer.style.display = 'none';
+      if (dropzone) dropzone.style.display = 'flex';
+    });
+  }
+}
+
+async function handleProductImageFile(file) {
+  if (!file || !file.type.startsWith('image/')) {
+    showToast('Faqat rasm fayllari (JPG, PNG, WEBP) qabul qilinadi', 'error');
+    return;
+  }
+
+  if (file.size > 8 * 1024 * 1024) {
+    showToast('Rasm hajmi juda katta (maksimal 8 MB)', 'error');
+    return;
+  }
+
+  const dropzone = document.getElementById('image-dropzone');
+  const previewContainer = document.getElementById('image-preview-container');
+  const previewImg = document.getElementById('image-preview-img');
+  const previewStatus = document.getElementById('image-preview-status');
+  const urlInput = document.getElementById('field-product-image');
+
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const base64Data = e.target.result;
+    
+    // Jonli koʻrsatish
+    if (previewImg) previewImg.src = base64Data;
+    if (previewContainer) previewContainer.style.display = 'flex';
+    if (dropzone) dropzone.style.display = 'none';
+    if (previewStatus) previewStatus.textContent = 'Yuklanmoqda... ⏳';
+
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename: file.name, data: base64Data })
+      });
+      const result = await res.json();
+
+      if (res.ok && result.success && result.url) {
+        if (urlInput) urlInput.value = result.url;
+        if (previewStatus) previewStatus.textContent = '✓ Qurilmadan yuklandi';
+        showToast('Rasm muvaffaqiyatli yuklandi');
+      } else {
+        if (urlInput) urlInput.value = base64Data;
+        if (previewStatus) previewStatus.textContent = '✓ Rasm tayyor';
+      }
+    } catch (err) {
+      if (urlInput) urlInput.value = base64Data;
+      if (previewStatus) previewStatus.textContent = '✓ Rasm tayyor';
+    }
+  };
+  reader.readAsDataURL(file);
+}
 
 window.closeProductModal = function() {
   const modal = document.getElementById('product-modal');
