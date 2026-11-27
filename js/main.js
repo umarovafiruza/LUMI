@@ -105,7 +105,7 @@ function initSearchModal() {
     const modalHtml = `
       <div class="search-modal" id="search-modal" aria-label="Qidiruv oynasi">
         <div class="search-modal-header">
-          <span class="brand-wordmark">Hulkaroy</span>
+          <span class="brand-wordmark">LUMI</span>
           <button class="action-link" id="search-close-btn" aria-label="Qidiruvni yopish">Yopish ✕</button>
         </div>
         <div class="search-input-wrapper">

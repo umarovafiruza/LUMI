@@ -37,7 +37,7 @@ async function initProductDetail() {
     }
 
     // Sahifa sarlavhasini yangilash
-    document.title = `${currentProduct.name} — Hulkaroy`;
+    document.title = `${currentProduct.name} — Lumi`;
 
     // Tanlangan rangni dastlabki qiymatga oʻrnatish
     if (currentProduct.colors && currentProduct.colors.length > 0) {

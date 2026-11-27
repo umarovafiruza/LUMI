@@ -308,7 +308,7 @@ function startServer(port) {
   });
 
   server.listen(port, () => {
-    console.log(`Hulkaroy serveri ishlamoqda: http://localhost:${port}`);
+    console.log(`Lumi serveri ishlamoqda: http://localhost:${port}`);
   });
 }
 

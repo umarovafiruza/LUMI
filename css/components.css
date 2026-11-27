@@ -137,12 +137,31 @@
 
 /* Wordmark */
 .brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-serif);
   font-size: 1.5rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-ink);
-  font-weight: 400;
+  font-weight: 500;
+}
+
+.brand-wordmark::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background-color: var(--color-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z'/%3E%3Ccircle cx='19.5' cy='4.5' r='1.8'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z'/%3E%3Ccircle cx='19.5' cy='4.5' r='1.8'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: translateY(-2px);
+}
+
+.site-footer .brand-wordmark::after {
+  background-color: var(--color-sand);
 }
 
 .site-nav {

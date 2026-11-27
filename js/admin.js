@@ -1,6 +1,6 @@
 /**
  * admin.js
- * Hulkaroy Admin Boshqaruv Tizimi
+ * Lumi Admin Boshqaruv Tizimi
  * Mahsulotlar (CRUD), Buyurtmalar (Status boshqaruvi), Statistika
  */
 

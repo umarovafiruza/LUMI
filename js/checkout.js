@@ -3,7 +3,7 @@
  * Buyurtma sahifasi: Savat maʼlumotlarini xulosalash, validatsiya, Telegram xabari va buyurtmani rasmiylashtirish
  */
 
-const TELEGRAM_USERNAME = 'hulkaroy'; // Doʻkon egasi yoki boti Telegram username'i
+const TELEGRAM_USERNAME = 'lumi_uz'; // Doʻkon egasi yoki boti Telegram username'i
 
 document.addEventListener('DOMContentLoaded', () => {
   initCheckout();
