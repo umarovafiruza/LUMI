@@ -206,9 +206,13 @@ function initSearchModal() {
 async function loadSearchData() {
   if (cachedProducts) return;
   try {
-    const res = await fetch('data/products.json');
-    if (res.ok) {
-      cachedProducts = await res.json();
+    if (window.LumiAPI) {
+      cachedProducts = await window.LumiAPI.getProducts();
+    } else {
+      const res = await fetch('data/products.json');
+      if (res.ok) {
+        cachedProducts = await res.json();
+      }
     }
   } catch (e) {
     console.error('Qidiruv uchun maʼlumot yuklanmadi', e);

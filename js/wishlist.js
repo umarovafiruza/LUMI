@@ -11,12 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function initWishlistPage() {
   try {
-    const res = await fetch('/api/products').catch(() => null);
-    if (res && res.ok) {
-      allProducts = await res.json();
+    if (window.LumiAPI) {
+      allProducts = await window.LumiAPI.getProducts();
     } else {
-      const fallback = await fetch('data/products.json');
-      allProducts = await fallback.json();
+      const res = await fetch('data/products.json');
+      allProducts = await res.json();
     }
   } catch (err) {
     console.error('Mahsulotlarni yuklashda xatolik:', err);

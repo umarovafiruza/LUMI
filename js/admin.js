@@ -63,27 +63,22 @@ function setupEventListeners() {
       const errorEl = document.getElementById('login-error');
 
       try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-        const data = await res.json();
+        const data = await window.LumiAPI.login(username, password);
 
-        if (res.ok && data.success) {
+        if (data && data.success) {
           sessionStorage.setItem('hulkaroy_admin_token', data.token);
           if (errorEl) errorEl.style.display = 'none';
           checkAuth();
           showToast('Tizimga muvaffaqiyatli kirildi');
         } else {
           if (errorEl) {
-            errorEl.textContent = data.message || 'Login yoki parol notoʻgʻri';
+            errorEl.textContent = (data && data.message) || 'Login yoki parol notoʻgʻri';
             errorEl.style.display = 'block';
           }
         }
       } catch (err) {
         if (errorEl) {
-          errorEl.textContent = 'Server bilan bogʻlanishda xatolik yuz berdi';
+          errorEl.textContent = 'Tizimga kirishda xatolik yuz berdi';
           errorEl.style.display = 'block';
         }
       }
@@ -201,8 +196,8 @@ window.switchTab = function(tabName) {
 async function loadDashboard(showNotification = false) {
   try {
     const [productsRes, ordersRes] = await Promise.all([
-      fetch('/api/products').then(r => r.json()),
-      fetch('/api/orders').then(r => r.json())
+      window.LumiAPI.getProducts(),
+      window.LumiAPI.getOrders()
     ]);
 
     state.products = Array.isArray(productsRes) ? productsRes : [];
@@ -543,16 +538,11 @@ async function handleProductImageFile(file) {
     if (previewStatus) previewStatus.textContent = 'Yuklanmoqda... ⏳';
 
     try {
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ filename: file.name, data: base64Data })
-      });
-      const result = await res.json();
+      const result = await window.LumiAPI.uploadImage(file.name, base64Data);
 
-      if (res.ok && result.success && result.url) {
+      if (result && result.success && result.url) {
         if (urlInput) urlInput.value = result.url;
-        if (previewStatus) previewStatus.textContent = '✓ Qurilmadan yuklandi';
+        if (previewStatus) previewStatus.textContent = result.mode === 'static' ? '✓ Rasm tayyor' : '✓ Qurilmadan yuklandi';
         showToast('Rasm muvaffaqiyatli yuklandi');
       } else {
         if (urlInput) urlInput.value = base64Data;
@@ -587,19 +577,16 @@ window.deleteProduct = async function(productId) {
   }
 
   try {
-    const res = await fetch(`/api/products?id=${encodeURIComponent(productId)}`, {
-      method: 'DELETE'
-    });
-    const data = await res.json();
+    const data = await window.LumiAPI.deleteProduct(productId);
 
-    if (res.ok && data.success) {
+    if (data && data.success) {
       showToast('Mahsulot muvaffaqiyatli oʻchirildi');
       loadDashboard();
     } else {
-      showToast(data.error || 'Mahsulotni oʻchirishda xatolik', 'error');
+      showToast((data && data.error) || 'Mahsulotni oʻchirishda xatolik', 'error');
     }
   } catch (err) {
-    showToast('Server bilan bogʻlanishda xatolik', 'error');
+    showToast('Oʻchirishda xatolik yuz berdi', 'error');
   }
 };
 
@@ -666,22 +653,17 @@ async function handleProductFormSubmit(e) {
   }
 
   try {
-    const res = await fetch('/api/products', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
+    const data = await window.LumiAPI.saveProduct(payload);
 
-    if (res.ok && data.success) {
+    if (data && data.success) {
       closeProductModal();
       showToast(id ? 'Mahsulot yangilandi' : 'Yangi mahsulot qoʻshildi');
       loadDashboard();
     } else {
-      showToast(data.error || 'Saqlashda xatolik yuz berdi', 'error');
+      showToast((data && data.error) || 'Saqlashda xatolik yuz berdi', 'error');
     }
   } catch (err) {
-    showToast('Server bilan bogʻlanishda xatolik', 'error');
+    showToast('Saqlashda xatolik yuz berdi', 'error');
   }
 }
 
@@ -759,14 +741,9 @@ function renderOrders() {
 
 window.updateOrderStatus = async function(orderId, newStatus) {
   try {
-    const res = await fetch('/api/orders', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: orderId, status: newStatus })
-    });
-    const data = await res.json();
+    const data = await window.LumiAPI.updateOrderStatus(orderId, newStatus);
 
-    if (res.ok && data.success) {
+    if (data && data.success) {
       showToast(`Buyurtma #${orderId} holati oʻzgartirildi`);
       // Mahalliy holatni yangilash
       const order = state.orders.find(o => o.id === orderId);
@@ -774,10 +751,10 @@ window.updateOrderStatus = async function(orderId, newStatus) {
       renderStats();
       renderOrders();
     } else {
-      showToast(data.error || 'Holatni yangilab boʻlmadi', 'error');
+      showToast((data && data.error) || 'Holatni yangilab boʻlmadi', 'error');
     }
   } catch (err) {
-    showToast('Server bilan bogʻlanishda xatolik', 'error');
+    showToast('Holatni yangilashda xatolik', 'error');
   }
 };
 

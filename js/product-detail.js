@@ -25,9 +25,14 @@ async function initProductDetail() {
   }
 
   try {
-    const response = await fetch('data/products.json');
-    if (!response.ok) throw new Error('Mahsulotlar roʻyxatini yuklab boʻlmadi');
-    const allProducts = await response.json();
+    let allProducts = [];
+    if (window.LumiAPI) {
+      allProducts = await window.LumiAPI.getProducts();
+    } else {
+      const response = await fetch('data/products.json');
+      if (!response.ok) throw new Error('Mahsulotlar roʻyxatini yuklab boʻlmadi');
+      allProducts = await response.json();
+    }
 
     currentProduct = allProducts.find(p => p.id === productId);
 

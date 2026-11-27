@@ -212,13 +212,17 @@ function setupFormValidation(cart) {
 
     const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(orderText)}`;
 
-    // Server API ga buyurtmani yuborish (fondagi xavfsiz saqlash)
-    fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderData)
-    }).catch(err => {
-      console.warn('Server API ga buyurtma yozishda xatolik:', err);
+    // Server API yoki statik zaxira bazasiga buyurtmani yuborish
+    const savePromise = window.LumiAPI
+      ? window.LumiAPI.createOrder(orderData)
+      : fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderData)
+        });
+
+    Promise.resolve(savePromise).catch(err => {
+      console.warn('Buyurtmani saqlashda xatolik:', err);
     }).finally(() => {
       // Foydalanuvchini Telegramga yoʻnaltirish va tasdiq sahifasiga oʻtish
       window.open(telegramUrl, '_blank');

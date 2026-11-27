@@ -17,9 +17,13 @@ async function initCatalog() {
   if (!gridContainer) return;
 
   try {
-    const response = await fetch('data/products.json');
-    if (!response.ok) throw new Error('Mahsulotlar maʼlumotini yuklab boʻlmadi');
-    allProducts = await response.json();
+    if (window.LumiAPI) {
+      allProducts = await window.LumiAPI.getProducts();
+    } else {
+      const response = await fetch('data/products.json');
+      if (!response.ok) throw new Error('Mahsulotlar maʼlumotini yuklab boʻlmadi');
+      allProducts = await response.json();
+    }
 
     // URL parametrlari boʻyicha dastlabki filtrni oʻqish
     const urlParams = new URLSearchParams(window.location.search);
