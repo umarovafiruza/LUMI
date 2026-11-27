@@ -363,6 +363,9 @@
   color: #FFFFFF;
   border-color: var(--color-accent);
 }
+
+/* 6. Footer */
+.site-footer {
   background-color: var(--color-dark);
   color: var(--color-on-dark);
   padding-top: var(--space-24);
