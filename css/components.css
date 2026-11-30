@@ -146,6 +146,8 @@
   text-transform: uppercase;
   color: var(--color-ink);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-wordmark::after {
@@ -200,10 +202,17 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 @media (min-width: 480px) {
+  .header-actions {
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 768px) {
   .header-actions {
     gap: var(--space-6);
   }
@@ -220,6 +229,41 @@
   border: none;
   cursor: pointer;
   padding: var(--space-2) 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .header-inner {
+    height: 60px;
+    gap: 8px;
+  }
+  .brand-wordmark {
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    gap: 4px;
+  }
+  .brand-wordmark::after {
+    width: 11px;
+    height: 11px;
+  }
+  .header-actions .action-link {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-wordmark {
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+  }
+  .header-actions {
+    gap: 7px;
+  }
+  .header-actions .action-link {
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+  }
 }
 
 .menu-toggle {
