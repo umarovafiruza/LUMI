@@ -216,7 +216,7 @@
 .product-media {
   position: relative;
   aspect-ratio: 3 / 4;
-  background-color: var(--color-surface);
+  background-color: #FFFFFF;
   overflow: hidden;
   margin-bottom: var(--space-4);
 }

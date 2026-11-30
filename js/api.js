@@ -6,7 +6,7 @@
  */
 
 (function(global) {
-  const STATIC_PRODUCTS_KEY = 'lumi_static_products';
+  const STATIC_PRODUCTS_KEY = 'lumi_static_products_v2';
   const STATIC_ORDERS_KEY = 'lumi_static_orders';
 
   async function tryApiFetch(url, options) {

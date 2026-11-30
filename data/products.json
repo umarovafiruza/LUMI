@@ -1,57 +1,19 @@
 [
   {
-    "id": "palto-drap-3474244",
-    "name": "Palto drap belbogʻli, klassik (42–44)",
+    "id": "lumi-camel-coat",
+    "name": "Kamel jun palto (Belbogʻli)",
     "category": "coats",
     "collection": "kuz-26",
-    "price": 690000,
+    "price": 890000,
     "currency": "UZS",
     "colors": [
       {
-        "name": "Zaytun / Xantal",
-        "hex": "#9E8C43"
+        "name": "Kamel",
+        "hex": "#B58D63"
       },
       {
-        "name": "Qora",
-        "hex": "#1B1714"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "S": 4,
-      "M": 6,
-      "L": 3
-    },
-    "images": [
-      "img/products/palto-drap-3474244.jpg"
-    ],
-    "description": "42–44 oʻlchamli klassik bichimdagi belbogʻli mavsumiy ayollar drap paltosi. Baland yoqasi va yumshoq matosi bilan salqin kunlarda iliqlik va nafis siluet bagʻishlaydi.",
-    "details": {
-      "material": "75% tabiiy drap jun, 25% viskoza",
-      "care": "Quruq tozalash tavsiya etiladi"
-    },
-    "isNew": true,
-    "isFeatured": true
-  },
-  {
-    "id": "ayollar-yarim-paltosi-3597775",
-    "name": "Ayollar yarim paltosi (Mavsumiy)",
-    "category": "coats",
-    "collection": "kuz-26",
-    "price": 540000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Sutrang",
-        "hex": "#F1ECE4"
-      },
-      {
-        "name": "Shokolad",
-        "hex": "#4A3528"
+        "name": "Qum",
+        "hex": "#CDBFAE"
       }
     ],
     "sizes": [
@@ -67,22 +29,96 @@
       "L": 2
     },
     "images": [
-      "img/products/ayollar-yarim-paltosi-3597775.jpg"
+      "img/products/lumi-camel-coat.jpg"
     ],
-    "description": "Kundalik va ishbilarmonlik uslubiga mos keluvchi ixcham uzunlikdagi ayollar yarim paltosi. Yengil, ammo issiq tutuvchi jun aralashmali mato.",
+    "description": "100% tabiiy jundan tikilgan belbogʻli klassik kamel palto. Yengil, issiq va har qanday obrazga sokin hashamat bagʻishlaydi.",
     "details": {
-      "material": "70% jun, 30% poliester",
-      "care": "Kimyoviy tozalash"
+      "material": "85% tabiiy jun, 15% kashmir",
+      "care": "Faqat quruq tozalash tavsiya etiladi"
     },
     "isNew": true,
     "isFeatured": true
   },
   {
-    "id": "koylak-klassik-2347073",
-    "name": "Ayollar koʻylagi (Klassik, paxtali)",
+    "id": "lumi-ivory-blazer-coat",
+    "name": "Sutrang yarim palto-pidjak",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 640000,
+    "currency": "UZS",
+    "colors": [
+      {
+        "name": "Sutrang",
+        "hex": "#F1ECE4"
+      },
+      {
+        "name": "Qora",
+        "hex": "#1B1714"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "XS": 2,
+      "S": 4,
+      "M": 5,
+      "L": 3
+    },
+    "images": [
+      "img/products/lumi-ivory-blazer-coat.jpg"
+    ],
+    "description": "Kundalik va ofis uslubi uchun ideal bichimdagi sutrang jun yarim palto. Yumshoq astar va qulay choʻntaklar.",
+    "details": {
+      "material": "80% tabiiy jun, 20% viskoza",
+      "care": "Kimyoviy tozalash"
+    },
+    "isNew": true,
+    "isFeatured": false
+  },
+  {
+    "id": "lumi-black-belted-coat",
+    "name": "Qora klassik uzun palto",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 920000,
+    "currency": "UZS",
+    "colors": [
+      {
+        "name": "Qora",
+        "hex": "#1B1714"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "S": 3,
+      "M": 4,
+      "L": 2
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1759771716258-a5fa301adc32?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Chuqur qora rangli va belbogʻli minimalist uzun palto. Kuz-qish mavsumi uchun zamonaviy va salobatli tanlov.",
+    "details": {
+      "material": "100% eko-charm / jun astarli",
+      "care": "Nam mato bilan artish yoki quruq tozalash"
+    },
+    "isNew": true,
+    "isFeatured": false
+  },
+  {
+    "id": "lumi-white-shirt-dress",
+    "name": "Oq paxtali koʻylak-rubashka",
     "category": "dresses",
     "collection": "kuz-26",
-    "price": 290000,
+    "price": 420000,
     "currency": "UZS",
     "colors": [
       {
@@ -90,8 +126,8 @@
         "hex": "#FFFFFF"
       },
       {
-        "name": "Och havorang",
-        "hex": "#C7D6E2"
+        "name": "Sutrang",
+        "hex": "#F1ECE4"
       }
     ],
     "sizes": [
@@ -109,9 +145,9 @@
       "XL": 2
     },
     "images": [
-      "img/products/koylak-klassik-2347073.jpg"
+      "img/products/lumi-white-shirt-dress.jpg"
     ],
-    "description": "Sof paxtadan tayyorlangan, kundalik va klassik uslubdagi uzun yengli asosiy ayollar koʻylagi. Ofis va kundalik kiyish uchun juda qulay.",
+    "description": "100% tabiiy paxtadan tikilgan, belbogʻli klassik uzun koʻylak. Yengil nafas oluvchi mato va nafis tugmali bichim.",
     "details": {
       "material": "100% tabiiy paxta",
       "care": "30°C haroratda yumshoq yuvish"
@@ -120,172 +156,52 @@
     "isFeatured": true
   },
   {
-    "id": "palto-pidjak-wb-310922223",
-    "name": "Demisezon palto-pidjak oversayz (KantriNova)",
-    "category": "coats",
+    "id": "lumi-beige-linen-dress",
+    "name": "Bej zigʻir midi koʻylak",
+    "category": "dresses",
     "collection": "kuz-26",
-    "price": 680000,
+    "price": 490000,
     "currency": "UZS",
     "colors": [
-      {
-        "name": "Och pushti",
-        "hex": "#E2C3C8"
-      },
       {
         "name": "Bej",
         "hex": "#CDBFAE"
       }
     ],
     "sizes": [
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "S": 3,
-      "M": 4,
-      "L": 3
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Erkin oversayz bichimdagi zamonaviy demisezon palto-pidjak. Yumshoq astarli va klassik yoqali model.",
-    "details": {
-      "material": "65% jun, 35% viskoza",
-      "care": "Quruq tozalash"
-    },
-    "isNew": true,
-    "isFeatured": false
-  },
-  {
-    "id": "ayollar-ustki-kiyimi-3720267",
-    "name": "Ayollar ustki kiyimi (Mavsumiy)",
-    "category": "coats",
-    "collection": "kuz-26",
-    "price": 480000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Qum",
-        "hex": "#CDBFAE"
-      },
-      {
-        "name": "Toʻq koʻk",
-        "hex": "#232B38"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "stock": {
-      "S": 4,
-      "M": 5,
-      "L": 4,
-      "XL": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Kuzgi-bahorgi salqin ob-havo uchun qulay va yengil ustki kiyim. Shamoldan himoyalovchi zich mato va minimalistik dizayn.",
-    "details": {
-      "material": "60% paxta, 40% poliamid",
-      "care": "30°C da yuvish"
-    },
-    "isNew": true,
-    "isFeatured": false
-  },
-  {
-    "id": "palto-klassik-3174174",
-    "name": "Klassik uzun ayollar paltosi",
-    "category": "coats",
-    "collection": "kuz-26",
-    "price": 750000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Qora",
-        "hex": "#1B1714"
-      },
-      {
-        "name": "Kamel",
-        "hex": "#A9825A"
-      }
-    ],
-    "sizes": [
       "XS",
       "S",
       "M",
       "L"
     ],
     "stock": {
-      "XS": 2,
-      "S": 5,
+      "XS": 3,
+      "S": 4,
       "M": 4,
-      "L": 3
+      "L": 2
     },
     "images": [
-      "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&h=1067&q=80"
+      "https://images.unsplash.com/photo-1747396206869-75ea57b325ce?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
-    "description": "Toza va uzun siluetli klassik ayollar paltosi. Har qanday obrazga salobat va sokin hashamat bagʻishlaydi.",
+    "description": "Tabiiy zigʻir va paxta aralashmasidan tikilgan yengsiz nafis midi koʻylak. Sokin rang va minimalist siluet.",
     "details": {
-      "material": "80% tabiiy jun, 20% kashmir",
-      "care": "Faqat quruq tozalash"
-    },
-    "isNew": false,
-    "isFeatured": true
-  },
-  {
-    "id": "palto-drapdan-3403906",
-    "name": "Drapdan tikilgan nafis palto",
-    "category": "coats",
-    "collection": "kuz-26",
-    "price": 620000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Mokko",
-        "hex": "#7A6355"
-      },
-      {
-        "name": "Bordo",
-        "hex": "#4A1D25"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "S": 3,
-      "M": 5,
-      "L": 3
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Yuqori sifatli drap matosidan tikilgan issiq palto. Qulay choʻntaklar va nozik tikuvlar bilan ajralib turadi.",
-    "details": {
-      "material": "70% drap jun, 30% viskoza",
-      "care": "Kimyoviy tozalash"
+      "material": "70% zigʻir, 30% paxta",
+      "care": "Qoʻlda 30°C da yuvish"
     },
     "isNew": false,
     "isFeatured": false
   },
   {
-    "id": "zamokli-jemper-3514454",
-    "name": "Ayollar uchun zamokli ustki kiyim",
+    "id": "lumi-black-turtleneck",
+    "name": "Qora kashmir vodolazka sviter",
     "category": "knitwear",
     "collection": "kuz-26",
-    "price": 340000,
+    "price": 380000,
     "currency": "UZS",
     "colors": [
       {
-        "name": "Grafit",
-        "hex": "#3A3A3A"
+        "name": "Qora",
+        "hex": "#1B1714"
       },
       {
         "name": "Sutrang",
@@ -299,113 +215,33 @@
       "L"
     ],
     "stock": {
-      "XS": 3,
-      "S": 4,
-      "M": 5,
-      "L": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Old qismi qulay zamokli, yumshoq trikotajdan toʻqilgan kundalik jemper-kardigan. Qishki va kuzgi kunlar uchun issiq tanlov.",
-    "details": {
-      "material": "60% paxta, 40% akril jun",
-      "care": "30°C da qoʻlda yuvish"
-    },
-    "isNew": true,
-    "isFeatured": false
-  },
-  {
-    "id": "jun-palto-bordo",
-    "name": "Kuzgi jun palto",
-    "category": "coats",
-    "collection": "kuz-26",
-    "price": 890000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Bordo",
-        "hex": "#4A1D25"
-      },
-      {
-        "name": "Qum",
-        "hex": "#A9825A"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "XS": 2,
-      "S": 4,
+      "XS": 4,
+      "S": 6,
       "M": 5,
       "L": 3
     },
     "images": [
-      "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&h=1067&q=80",
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&h=1067&q=80"
+      "https://images.unsplash.com/photo-1774897795463-e6e4618a4997?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
-    "description": "Tabiiy jundan tikilgan klassik bichimdagi nafis ayollar paltosi. Sovuq kunlarda iliqlik va yuksak did bagʻishlaydi.",
+    "description": "Yumshoq toʻqilgan baland yoqali qora trikotaj sviter. Har qanday palto va shimlar bilan mukammal uygʻunlashadi.",
     "details": {
-      "material": "80% tabiiy jun, 20% kashmir",
-      "care": "Faqat quruq tozalash tavsiya etiladi"
+      "material": "65% merinos jun, 35% kashmir",
+      "care": "Qoʻlda sovuq suvda yuvish"
     },
     "isNew": true,
     "isFeatured": true
   },
   {
-    "id": "ipak-ko-ylak-bej",
-    "name": "Nafis ipak koʻylak",
-    "category": "dresses",
+    "id": "lumi-beige-palazzo",
+    "name": "Bej keng bichimli palazzo shim",
+    "category": "pants",
     "collection": "kuz-26",
-    "price": 640000,
+    "price": 450000,
     "currency": "UZS",
     "colors": [
       {
-        "name": "Qum / Bej",
+        "name": "Bej",
         "hex": "#CDBFAE"
-      },
-      {
-        "name": "Qora",
-        "hex": "#1B1714"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "S": 3,
-      "M": 4,
-      "L": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&h=1067&q=80",
-      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Har qanday marosim va sokin oqshomlar uchun mos keluvchi, qomatga mayin tushadigan tabiiy ipak koʻylak.",
-    "details": {
-      "material": "100% tabiiy ipak",
-      "care": "Qoʻlda 30°C haroratda yuvish yoki quruq tozalash"
-    },
-    "isNew": true,
-    "isFeatured": true
-  },
-  {
-    "id": "kashmir-sviter-qum",
-    "name": "Kashmir sviter",
-    "category": "knitwear",
-    "collection": "kuz-26",
-    "price": 520000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Sutrang",
-        "hex": "#F1ECE4"
       },
       {
         "name": "Qum",
@@ -415,34 +251,36 @@
     "sizes": [
       "XS",
       "S",
-      "M"
+      "M",
+      "L"
     ],
     "stock": {
       "XS": 3,
       "S": 5,
-      "M": 3
+      "M": 4,
+      "L": 2
     },
     "images": [
-      "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&h=1067&q=80"
+      "https://images.unsplash.com/photo-1789110853687-71692f0e86be?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
-    "description": "Eng yuqori sifatli tolalardan toʻqilgan yumshoq kashmir sviter. Keng bichim va bejirim yoqa.",
+    "description": "Baland bel va erkin tushuvchi keng palazzo shim. Yengil harakatlanish va yuksak did uchun yaratilgan.",
     "details": {
-      "material": "70% kashmir, 30% paxta",
-      "care": "Qoʻlda sovuq suvda ehtiyotkorlik bilan yuvish"
+      "material": "60% viskoza, 40% jun",
+      "care": "Bugʻ bilan dazmollash"
     },
-    "isNew": false,
+    "isNew": true,
     "isFeatured": true
   },
   {
-    "id": "klassik-shim-qora",
-    "name": "Keng bichimli jun shim",
+    "id": "lumi-black-tailored-pants",
+    "name": "Qora klassik ofis shimi",
     "category": "pants",
     "collection": "kuz-26",
     "price": 430000,
     "currency": "UZS",
     "colors": [
       {
-        "name": "Toʻq grafit",
+        "name": "Qora",
         "hex": "#1B1714"
       }
     ],
@@ -454,57 +292,17 @@
     ],
     "stock": {
       "XS": 2,
-      "S": 6,
-      "M": 4,
-      "L": 2
+      "S": 5,
+      "M": 5,
+      "L": 3
     },
     "images": [
-      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&h=1067&q=80"
+      "https://images.unsplash.com/photo-1580651214613-f4692d6d138f?auto=format&fit=crop&w=800&h=1067&q=80"
     ],
-    "description": "Baland bel va erkin tushuvchi bichimdagi elegant shim. Kundalik va ofis uslubi uchun qulay.",
+    "description": "Toʻgʻri va nafis bichimli qora klassik shim. Ofis va kechki uchrashuvlar uchun ideal asosiy kiyim.",
     "details": {
-      "material": "65% jun, 35% viskoza",
-      "care": "Dazmollash past haroratda, bugʻ yordamida"
-    },
-    "isNew": false,
-    "isFeatured": false
-  },
-  {
-    "id": "palazzo-shim-qum",
-    "name": "Palazzo uslubidagi ipak shim",
-    "category": "pants",
-    "collection": "kuz-26",
-    "price": 460000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Qum",
-        "hex": "#A9825A"
-      },
-      {
-        "name": "Sutrang",
-        "hex": "#F1ECE4"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "XS": 3,
-      "S": 4,
-      "M": 3,
-      "L": 1
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Erkin va yengil tushuvchi keng palazzo shim. Harakatlanish uchun yuksak qulaylik beradi.",
-    "details": {
-      "material": "60% ipak, 40% viskoza",
-      "care": "Qoʻlda 30°C da yuvish"
+      "material": "70% jun, 30% poliester",
+      "care": "Quruq tozalash yoki 30°C da yuvish"
     },
     "isNew": false,
     "isFeatured": false
