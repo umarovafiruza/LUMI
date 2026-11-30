@@ -119,8 +119,9 @@
   left: 0;
   width: 100%;
   z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
   transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
-  border-bottom: 1px solid transparent;
 }
 
 .site-header.is-scrolled {
