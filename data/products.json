@@ -1,36 +1,319 @@
 [
   {
-    "name": "Palto",
+    "id": "palto-drap-3474244",
+    "name": "Palto drap belbogʻli, klassik (42–44)",
     "category": "coats",
-    "price": 200000,
     "collection": "kuz-26",
+    "price": 690000,
     "currency": "UZS",
+    "colors": [
+      {
+        "name": "Zaytun / Xantal",
+        "hex": "#9E8C43"
+      },
+      {
+        "name": "Qora",
+        "hex": "#1B1714"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "S": 4,
+      "M": 6,
+      "L": 3
+    },
+    "images": [
+      "img/products/palto-drap-3474244.jpg"
+    ],
+    "description": "42–44 oʻlchamli klassik bichimdagi belbogʻli mavsumiy ayollar drap paltosi. Baland yoqasi va yumshoq matosi bilan salqin kunlarda iliqlik va nafis siluet bagʻishlaydi.",
+    "details": {
+      "material": "75% tabiiy drap jun, 25% viskoza",
+      "care": "Quruq tozalash tavsiya etiladi"
+    },
+    "isNew": true,
+    "isFeatured": true
+  },
+  {
+    "id": "ayollar-yarim-paltosi-3597775",
+    "name": "Ayollar yarim paltosi (Mavsumiy)",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 540000,
+    "currency": "UZS",
+    "colors": [
+      {
+        "name": "Sutrang",
+        "hex": "#F1ECE4"
+      },
+      {
+        "name": "Shokolad",
+        "hex": "#4A3528"
+      }
+    ],
     "sizes": [
       "XS",
       "S",
-      "M"
+      "M",
+      "L"
     ],
+    "stock": {
+      "XS": 3,
+      "S": 5,
+      "M": 4,
+      "L": 2
+    },
+    "images": [
+      "img/products/ayollar-yarim-paltosi-3597775.jpg"
+    ],
+    "description": "Kundalik va ishbilarmonlik uslubiga mos keluvchi ixcham uzunlikdagi ayollar yarim paltosi. Yengil, ammo issiq tutuvchi jun aralashmali mato.",
+    "details": {
+      "material": "70% jun, 30% poliester",
+      "care": "Kimyoviy tozalash"
+    },
+    "isNew": true,
+    "isFeatured": true
+  },
+  {
+    "id": "koylak-klassik-2347073",
+    "name": "Ayollar koʻylagi (Klassik, paxtali)",
+    "category": "dresses",
+    "collection": "kuz-26",
+    "price": 290000,
+    "currency": "UZS",
     "colors": [
       {
-        "name": "Bordo",
-        "hex": "#4A1D25"
+        "name": "Oq",
+        "hex": "#FFFFFF"
       },
       {
+        "name": "Och havorang",
+        "hex": "#C7D6E2"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": {
+      "XS": 4,
+      "S": 6,
+      "M": 5,
+      "L": 3,
+      "XL": 2
+    },
+    "images": [
+      "img/products/koylak-klassik-2347073.jpg"
+    ],
+    "description": "Sof paxtadan tayyorlangan, kundalik va klassik uslubdagi uzun yengli asosiy ayollar koʻylagi. Ofis va kundalik kiyish uchun juda qulay.",
+    "details": {
+      "material": "100% tabiiy paxta",
+      "care": "30°C haroratda yumshoq yuvish"
+    },
+    "isNew": true,
+    "isFeatured": true
+  },
+  {
+    "id": "palto-pidjak-wb-310922223",
+    "name": "Demisezon palto-pidjak oversayz (KantriNova)",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 680000,
+    "currency": "UZS",
+    "colors": [
+      {
+        "name": "Och pushti",
+        "hex": "#E2C3C8"
+      },
+      {
+        "name": "Bej",
+        "hex": "#CDBFAE"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "S": 3,
+      "M": 4,
+      "L": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Erkin oversayz bichimdagi zamonaviy demisezon palto-pidjak. Yumshoq astarli va klassik yoqali model.",
+    "details": {
+      "material": "65% jun, 35% viskoza",
+      "care": "Quruq tozalash"
+    },
+    "isNew": true,
+    "isFeatured": false
+  },
+  {
+    "id": "ayollar-ustki-kiyimi-3720267",
+    "name": "Ayollar ustki kiyimi (Mavsumiy)",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 480000,
+    "currency": "UZS",
+    "colors": [
+      {
         "name": "Qum",
+        "hex": "#CDBFAE"
+      },
+      {
+        "name": "Toʻq koʻk",
+        "hex": "#232B38"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": {
+      "S": 4,
+      "M": 5,
+      "L": 4,
+      "XL": 2
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Kuzgi-bahorgi salqin ob-havo uchun qulay va yengil ustki kiyim. Shamoldan himoyalovchi zich mato va minimalistik dizayn.",
+    "details": {
+      "material": "60% paxta, 40% poliamid",
+      "care": "30°C da yuvish"
+    },
+    "isNew": true,
+    "isFeatured": false
+  },
+  {
+    "id": "palto-klassik-3174174",
+    "name": "Klassik uzun ayollar paltosi",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 750000,
+    "currency": "UZS",
+    "colors": [
+      {
+        "name": "Qora",
+        "hex": "#1B1714"
+      },
+      {
+        "name": "Kamel",
         "hex": "#A9825A"
       }
     ],
-    "images": [
-      "img/uploads/product-1795615110820-9409.jpg"
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
     ],
-    "description": "",
+    "stock": {
+      "XS": 2,
+      "S": 5,
+      "M": 4,
+      "L": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Toza va uzun siluetli klassik ayollar paltosi. Har qanday obrazga salobat va sokin hashamat bagʻishlaydi.",
     "details": {
-      "material": "",
-      "care": ""
+      "material": "80% tabiiy jun, 20% kashmir",
+      "care": "Faqat quruq tozalash"
+    },
+    "isNew": false,
+    "isFeatured": true
+  },
+  {
+    "id": "palto-drapdan-3403906",
+    "name": "Drapdan tikilgan nafis palto",
+    "category": "coats",
+    "collection": "kuz-26",
+    "price": 620000,
+    "currency": "UZS",
+    "colors": [
+      {
+        "name": "Mokko",
+        "hex": "#7A6355"
+      },
+      {
+        "name": "Bordo",
+        "hex": "#4A1D25"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "S": 3,
+      "M": 5,
+      "L": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Yuqori sifatli drap matosidan tikilgan issiq palto. Qulay choʻntaklar va nozik tikuvlar bilan ajralib turadi.",
+    "details": {
+      "material": "70% drap jun, 30% viskoza",
+      "care": "Kimyoviy tozalash"
+    },
+    "isNew": false,
+    "isFeatured": false
+  },
+  {
+    "id": "zamokli-jemper-3514454",
+    "name": "Ayollar uchun zamokli ustki kiyim",
+    "category": "knitwear",
+    "collection": "kuz-26",
+    "price": 340000,
+    "currency": "UZS",
+    "colors": [
+      {
+        "name": "Grafit",
+        "hex": "#3A3A3A"
+      },
+      {
+        "name": "Sutrang",
+        "hex": "#F1ECE4"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "XS": 3,
+      "S": 4,
+      "M": 5,
+      "L": 2
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&h=1067&q=80"
+    ],
+    "description": "Old qismi qulay zamokli, yumshoq trikotajdan toʻqilgan kundalik jemper-kardigan. Qishki va kuzgi kunlar uchun issiq tanlov.",
+    "details": {
+      "material": "60% paxta, 40% akril jun",
+      "care": "30°C da qoʻlda yuvish"
     },
     "isNew": true,
-    "isFeatured": false,
-    "id": "palto-698"
+    "isFeatured": false
   },
   {
     "id": "jun-palto-bordo",
@@ -151,40 +434,6 @@
     "isFeatured": true
   },
   {
-    "id": "minimal-koylak-qora",
-    "name": "Qora kechki libos",
-    "category": "dresses",
-    "collection": "kuz-26",
-    "price": 690000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Qora",
-        "hex": "#1B1714"
-      }
-    ],
-    "sizes": [
-      "XS",
-      "S",
-      "M"
-    ],
-    "stock": {
-      "XS": 1,
-      "S": 3,
-      "M": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Toza siluet va chuqur qora rang. Nozik bichim va orqa tomondagi yashirin qulfli elegant koʻylak.",
-    "details": {
-      "material": "95% krepdishin, 5% elastan",
-      "care": "Quruq tozalash tavsiya etiladi"
-    },
-    "isNew": false,
-    "isFeatured": true
-  },
-  {
     "id": "klassik-shim-qora",
     "name": "Keng bichimli jun shim",
     "category": "pants",
@@ -218,40 +467,6 @@
       "care": "Dazmollash past haroratda, bugʻ yordamida"
     },
     "isNew": false,
-    "isFeatured": false
-  },
-  {
-    "id": "kardigan-sutrang",
-    "name": "Kashmir uzun kardigan",
-    "category": "knitwear",
-    "collection": "kuz-26",
-    "price": 580000,
-    "currency": "UZS",
-    "colors": [
-      {
-        "name": "Sutrang",
-        "hex": "#F1ECE4"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L"
-    ],
-    "stock": {
-      "S": 3,
-      "M": 5,
-      "L": 2
-    },
-    "images": [
-      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&h=1067&q=80"
-    ],
-    "description": "Tugmasiz erkin tushuvchi, belbogʻli issiq va yumshoq kardigan. Kundalik kiyimlar ustidan kiyish uchun ayni muddao.",
-    "details": {
-      "material": "80% jun, 20% kashmir",
-      "care": "Qoʻlda yuvish"
-    },
-    "isNew": true,
     "isFeatured": false
   },
   {
